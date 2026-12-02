@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EnviroHub – Environmental Engineering Learning Feed</title>
+<meta name="description" content="EnviroHub: a free learning hub for wastewater and environmental engineering. Core lessons, study sites, GCC and India plant profiles, MBR, nutrient removal and sludge handling.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EnviroHub – Environmental Engineering Learning Feed">
+<meta property="og:description" content="A free learning hub for wastewater and environmental engineering: core lessons, study sites and plant profiles from the GCC and India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one calm column — hero with Refresh, one row of topic chips, then a featured read, a Watch rail and a roomy card grid. */
+:root {
+  --paper: #f4f6f7; --panel: #ffffff; --ink: #18232b; --muted: #586771; --line: #d6dee3;
+  --accent: #1c5f8a; --accent-ink: #ffffff; --soft: #eaf0f3;
+  --ok: #2b7a4b; --warn: #a8701a; --crit: #b0363a;
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --shadow: 0 1px 2px rgba(24,35,43,.06), 0 8px 24px -12px rgba(24,35,43,.18);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #10171c; --panel: #172128; --ink: #e4ebef; --muted: #9babb5; --line: #2a3943;
+    --accent: #6eb0da; --accent-ink: #0c1a24; --soft: #1d2a33;
+    --ok: #6cc795; --warn: #e2b35d; --crit: #ee8486;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.6);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 15px/1.5 var(--font-body); -webkit-text-size-adjust: 100%; }
+body.lock { overflow: hidden; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: max(18px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(56px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); display: grid; gap: 26px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* standalone notice */
+.notice { background: var(--soft); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 12px 16px; font-size: 14px; color: var(--ink); }
+.notice[hidden] { display: none; }
+.notice a { color: var(--accent); font-weight: 600; }
+
+/* hero */
+.hero { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: flex-end; justify-content: space-between; padding-top: 6px; }
+.eyebrow { font: 500 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+h1 { font: 700 44px/1.02 var(--font-display); margin: 0; display: flex; align-items: center; gap: 12px; letter-spacing: -.01em; }
+h1 svg { width: 34px; height: 34px; flex: none; }
+.lede { margin: 8px 0 0; color: var(--muted); max-width: 52ch; }
+.byline { margin: 6px 0 0; font-size: 13px; color: var(--muted, #6b7782); }
+.byline b { color: var(--accent); font-weight: 600; }
+.foot { margin: 40px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); text-align: center; font-size: 13px; color: var(--muted, #6b7782); }
+.foot b { color: var(--ink); font-weight: 600; }
+.hero-actions { display: grid; gap: 8px; justify-items: end; }
+.primary { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 999px; padding: 12px 22px; font: 600 15px var(--font-body); display: inline-flex; gap: 10px; align-items: center; box-shadow: var(--shadow); min-height: 46px; }
+.primary[disabled] { opacity: .75; cursor: progress; }
+.spin { width: 16px; height: 16px; border: 2.5px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: sp .8s linear infinite; }
+@keyframes sp { to { transform: rotate(360deg); } }
+.status { font: 400 12.5px var(--font-mono); color: var(--muted); text-align: right; max-width: 40ch; min-height: 1.4em; }
+.status.warn { color: var(--warn); } .status.crit { color: var(--crit); } .status.ok { color: var(--ok); }
+
+/* search + chips */
+.tools { display: grid; gap: 14px; position: sticky; top: 0; z-index: 5; background: linear-gradient(var(--paper) 78%, transparent); padding: 8px 0 10px; margin: 0 -2px; }
+.search { position: relative; display: block; }
+.search input { width: 100%; font: 400 15px var(--font-body); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px 12px 42px; }
+.search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--muted); }
+.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 2px 4px; scroll-snap-type: x proximity; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; scroll-snap-align: start; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 7px 14px; font: 500 13.5px var(--font-body); color: var(--ink); display: inline-flex; gap: 8px; align-items: center; white-space: nowrap; }
+.chip i { width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--muted)); display: inline-block; }
+.chip[aria-pressed="true"] { background: var(--c, var(--accent)); border-color: var(--c, var(--accent)); color: #fff; }
+.chip[aria-pressed="true"] i { background: #fff; }
+
+/* section headings */
+.sec { display: grid; gap: 14px; }
+.sec h2 { font: 600 20px/1.2 var(--font-display); margin: 0; display: flex; align-items: baseline; gap: 10px; }
+.sec h2 small { font: 400 12.5px var(--font-mono); color: var(--muted); }
+
+/* cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow); }
+.art { position: relative; height: 128px; background: var(--c, #345); overflow: hidden; }
+.art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.tag { position: absolute; left: 12px; top: 12px; background: rgba(255,255,255,.92); color: #18232b; font: 600 11px var(--font-mono); letter-spacing: .04em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; }
+.badge-new { position: absolute; right: 12px; top: 12px; background: #fff; color: #b0363a; font: 700 10.5px var(--font-mono); letter-spacing: .06em; padding: 4px 8px; border-radius: 999px; }
+.play { position: absolute; right: 14px; bottom: 12px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.95); display: grid; place-items: center; }
+.play::after { content: ""; border-left: 12px solid #18232b; border-top: 7px solid transparent; border-bottom: 7px solid transparent; margin-left: 3px; }
+.body { padding: 16px 18px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.meta { font: 400 12px var(--font-mono); color: var(--muted); }
+.card h3 { font: 600 19px/1.22 var(--font-display); margin: 0; letter-spacing: .005em; }
+.expl { margin: 0; color: var(--ink); }
+.take { margin: 0; font-weight: 500; color: var(--c, var(--accent)); display: flex; gap: 8px; }
+.take::before { content: "→"; font-family: var(--font-mono); }
+.limited { font: 400 11.5px var(--font-mono); color: var(--warn); }
+.pending { color: var(--muted); font-size: 14px; display: flex; gap: 10px; align-items: center; }
+.actions { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 7px 14px; font: 500 13.5px var(--font-body); text-decoration: none; display: inline-flex; gap: 6px; align-items: center; min-height: 36px; }
+.btn.solid { background: var(--c, var(--accent)); border-color: var(--c, var(--accent)); color: #fff; }
+.btn.star { margin-left: auto; padding: 7px 11px; }
+.btn.star[aria-pressed="true"] { color: var(--warn); border-color: var(--warn); }
+
+/* feature */
+.feature { display: grid; grid-template-columns: 1fr; }
+.feature .art { height: 170px; }
+.feature h3 { font-size: 27px; line-height: 1.12; }
+@media (min-width: 820px) {
+  .feature { grid-template-columns: 5fr 7fr; }
+  .feature .art { height: auto; min-height: 280px; }
+  .feature .body { padding: 26px 28px; gap: 12px; }
+}
+
+/* watch rail */
+.rail { display: flex; gap: 16px; overflow-x: auto; padding: 2px 2px 12px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.rail .card { flex: 0 0 min(280px, 78vw); scroll-snap-align: start; }
+.rail .art { height: 120px; }
+.rail h3 { font-size: 17px; }
+.rail .expl { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* library */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.tile { display: grid; gap: 6px; padding: 16px 18px 16px 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; position: relative; box-shadow: var(--shadow); }
+.tile::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 5px; border-radius: 0 4px 4px 0; background: var(--c); }
+.tile b { font: 600 17px var(--font-display); }
+.tile span.t { font: 500 11px var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.tile p { margin: 0; color: var(--muted); font-size: 14px; }
+
+/* empty */
+.empty { background: var(--panel); border: 1px dashed var(--line); border-radius: 18px; padding: 34px 24px; text-align: center; display: grid; gap: 10px; justify-items: center; }
+.empty h2 { font: 600 22px var(--font-display); margin: 0; }
+.empty p { margin: 0; color: var(--muted); max-width: 46ch; }
+.empty svg { width: 120px; height: 70px; }
+
+/* sheet */
+.sheet { position: fixed; inset: 0; z-index: 30; display: flex; align-items: flex-end; justify-content: center; background: rgba(10,18,24,.55); }
+.sheet[hidden] { display: none; }
+.panel { background: var(--paper); width: 100%; max-width: 760px; max-height: 94vh; overflow-y: auto; border-radius: 22px 22px 0 0; box-shadow: 0 -10px 40px rgba(0,0,0,.35); padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+@media (min-width: 820px) { .sheet { align-items: center; } .panel { border-radius: 22px; max-height: 90vh; } }
+.panel .art { height: 120px; }
+.panel .pad { padding: 20px 24px 8px; display: grid; gap: 16px; }
+.panel h2.t { font: 700 26px/1.15 var(--font-display); margin: 0; }
+.close { position: sticky; top: 10px; z-index: 2; display: block; margin: 10px 12px -48px auto; background: rgba(255,255,255,.95); color: #18232b; border: 0; border-radius: 50%; width: 38px; height: 38px; font-size: 20px; line-height: 1; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.psec { display: grid; gap: 8px; padding: 16px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+.psec h4 { margin: 0; font: 600 12px var(--font-mono); letter-spacing: .07em; text-transform: uppercase; color: var(--c, var(--accent)); }
+.psec p { margin: 0; }
+.psec ul { margin: 0; padding-left: 20px; display: grid; gap: 7px; }
+.chipline { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { background: var(--soft); border-radius: 999px; padding: 5px 12px; font-size: 13.5px; }
+.skel { height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--soft), var(--line), var(--soft)); background-size: 200% 100%; animation: sh 1.2s linear infinite; }
+@keyframes sh { to { background-position: -200% 0; } }
+.err { color: var(--crit); font-size: 14px; }
+.facts { display: grid; gap: 10px; margin: 0; }
+.facts div { display: grid; gap: 2px; }
+.facts dt { font: 600 12px var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted, #6b7782); }
+.facts dd { margin: 0; font-size: 15px; }
+.pill[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.news { display: grid; gap: 4px; padding: 10px 0; border-top: 1px solid var(--line); }
+.news b { font-weight: 600; }
+.news p { margin: 0; font-size: 14.5px; }
+.dive { display: grid; gap: 14px; }
+.dive h5 { margin: 0; font: 600 17px var(--font-display); }
+.dive p { margin: 0; font-size: 15px; }
+.dive .blk { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.eq { font: 500 13.5px/1.55 "IBM Plex Mono", ui-monospace, monospace; background: var(--soft); border-left: 3px solid var(--c, var(--accent)); padding: 8px 12px; border-radius: 6px; overflow-x: auto; white-space: pre-wrap; margin: 0; }
+.reader { display: grid; gap: 10px; max-height: 60vh; overflow-y: auto; padding-right: 4px; }
+.reader h5, h5.sh { margin: 8px 0 0; font: 600 16px var(--font-display); }
+.reader p, .reader li, .rd p, .rd li { margin: 0; font-size: 15px; }
+.reader ul, .rd ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.rd { display: grid; gap: 8px; }
+.chat { display: grid; gap: 10px; }
+.msg { padding: 10px 14px; border-radius: 14px; max-width: 94%; }
+.msg.user { justify-self: end; background: var(--c, var(--accent)); color: #fff; }
+.msg.assistant { justify-self: start; background: var(--soft); }
+.askrow { display: flex; gap: 8px; }
+.askin { flex: 1; min-width: 0; font: 400 15px var(--font-body); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; }
+.btnpill { border: 0; cursor: pointer; color: inherit; font-family: inherit; text-align: left; }
+.webcta { display: grid; gap: 8px; justify-items: start; }
+.btn[disabled] { opacity: .6; cursor: progress; }
+@media (max-width: 520px) { h1 { font-size: 38px; } .hero-actions { justify-items: stretch; width: 100%; } .primary { justify-content: center; } .status { text-align: left; } }
+@media (prefers-reduced-motion: reduce) { .spin, .skel { animation: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Wastewater · Membranes · Plants · Research</p>
+      <h1><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c5 6.5 9 11 9 16a9 9 0 0 1-18 0c0-5 4-9.500 9-16z" fill="var(--accent)"/><path d="M11 20c2-1.500 4 1.500 6 0s3-1 4 0" stroke="#fff" stroke-width="1.800" fill="none" stroke-linecap="round"/></svg>EnviroHub</h1>
+      <p class="lede" id="lede"></p>
+      <p class="byline">An idea by <b>Abhinav Jain</b></p>
+    </div>
+    <div class="hero-actions">
+      <button class="primary" id="refresh" type="button"><span id="rlabel">Refresh</span></button>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </div>
+  </header>
+  <aside class="notice" id="notice" hidden>
+    <b>Standalone copy.</b> The Library, plant profiles, search and Save work here. The live news feed, AI explanations, Ask box and web search need Claude with the Firecrawl connector. <a href="https://claude.ai/artifact/YQc2UXuowiwQMwANc8om6W" target="_blank" rel="noopener noreferrer">Open the full version in Claude ↗</a>
+  </aside>
+  <div class="tools">
+    <label class="search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg><input id="q" type="search" placeholder="Search topics, titles, explanations…" aria-label="Search" autocomplete="off"></label>
+    <nav class="chips" id="chips" aria-label="Topics"></nav>
+  </div>
+  <main id="main"></main>
+  <footer class="foot">Conceived and directed by <b>Abhinav Jain</b> · built with Claude</footer>
+</div>
+<div class="sheet" id="sheet" hidden><div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Details"></div></div>
+
+<script>
+"use strict";
+/* ---------- config ---------- */
+const FC = "Firecrawl";
+const CATS = [
+  { id: "all", label: "All" },
+  { id: "library", label: "Library", c: ["#52636e", "#34434d"] },
+  { id: "gcc", label: "Plants · GCC & India", c: ["#d08a1e", "#8a5a0f"], q: '("sewage treatment plant" OR "wastewater treatment plant" OR STP) (Qatar OR Ashghal OR Kuwait OR Dubai OR "Abu Dhabi" OR Saudi OR NWC OR Oman OR "Haya Water" OR Bahrain OR India OR Delhi OR Mumbai OR Bengaluru OR Hyderabad OR Chennai OR "Namami Gange")' },
+  { id: "mbr", label: "MBR & Membranes", c: ["#0e8a96", "#0a5f73"], q: '("membrane bioreactor" OR MBR OR "membrane fouling") wastewater' },
+  { id: "bio", label: "Nutrients & Biology", c: ["#3c9a4a", "#27693a"], q: '("nutrient removal" OR "activated sludge" OR anammox OR "biological treatment") wastewater' },
+  { id: "sludge", label: "Sludge & Biosolids", c: ["#b8772a", "#7a4a1c"], q: '(sludge OR biosolids OR "sludge dewatering") wastewater treatment' },
+  { id: "ops", label: "Plant Operations", c: ["#4a58c9", "#2f3a8f"], q: '("wastewater treatment plant" OR "sewage treatment plant") (operations OR SCADA OR automation OR "energy efficiency")' },
+  { id: "reuse", label: "Reuse & Circular", c: ["#2a7de0", "#1b4f9c"], q: '("water reuse" OR "reclaimed water" OR "treated sewage effluent" OR "resource recovery") wastewater' },
+  { id: "region", label: "Qatar · GCC · India", c: ["#e0542c", "#a23417"], q: '(Qatar OR Ashghal OR GCC OR Saudi OR Dubai OR India) (sewage OR wastewater) treatment plant' },
+  { id: "papers", label: "Research", c: ["#8453d0", "#56308f"] },
+  { id: "video", label: "Videos", c: ["#dc2650", "#9a1236"] },
+  { id: "saved", label: "Saved", c: ["#a8701a", "#7a500f"] }
+];
+const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
+const COL = (id) => (CAT[id] && CAT[id].c) || ["#52636e", "#34434d"];
+const gn = (q) => "https://news.google.com/rss/search?q=" + encodeURIComponent(q + " when:45d") + "&hl=en&gl=US&ceid=US:en";
+const FEEDS = [
+  ...CATS.filter(c => c.q).map(c => ({ id: c.id, url: gn(c.q), cat: c.id, source: "News", filter: true, limit: 10 })),
+  { id: "tpo", url: "https://www.tpomag.com/rss", cat: "ops", source: "TPO Magazine", limit: 8 },
+  { id: "wr", url: "https://rss.sciencedirect.com/publication/science/00431354", cat: "papers", source: "Water Research", kind: "paper", limit: 10 }
+];
+const VIDEOS = [
+  { topic: "mbr", query: "membrane bioreactor MBR how it works" },
+  { topic: "bio", query: "activated sludge process explained wastewater" },
+  { topic: "ops", query: "sewage treatment plant operation walkthrough" },
+  { topic: "bio", query: "nutrient removal nitrification denitrification wastewater lecture" }
+];
+const LIB = [
+  { n: "NPTEL", u: "https://nptel.ac.in", t: "Courses", c: "bio", w: "Free IIT lecture series on wastewater engineering, environmental biotech and process design. Best match for M.Tech theory." },
+  { n: "TU Delft OpenCourseWare", u: "https://ocw.tudelft.nl", t: "Courses", c: "bio", w: "Open course material on water and sanitation engineering from a leading water university." },
+  { n: "The MBR Site", u: "https://www.thembrsite.com", t: "Reference", c: "mbr", w: "The go-to reference for membrane bioreactors: design, fouling, cleaning and operating data." },
+  { n: "Sacramento State OWP manuals", u: "https://www.owp.csus.edu", t: "Manuals", c: "ops", w: "Free operator-training manuals, including Operation of Wastewater Treatment Plants." },
+  { n: "US EPA · NPDES", u: "https://www.epa.gov/npdes", t: "Standards", c: "ops", w: "Permit and effluent guidance, with short practical process summaries." },
+  { n: "Water Environment Federation", u: "https://www.wef.org", t: "Professional body", c: "reuse", w: "Webinars, technical resources and the operator community behind WEFTEC." },
+  { n: "International Water Association", u: "https://iwa-network.org", t: "Professional body", c: "reuse", w: "Specialist groups, webinars and publications across the global water sector." },
+  { n: "Water Research (journal)", u: "https://www.sciencedirect.com/journal/water-research", t: "Journal", c: "papers", w: "A leading wastewater research journal. New papers also land in your Research tab." },
+  { n: "SSWM Toolbox", u: "https://sswm.info", t: "Reference", c: "reuse", w: "Sustainable sanitation and water management, including decentralised and wetland-based treatment." },
+  { n: "TPO Magazine", u: "https://www.tpomag.com", t: "Magazine", c: "ops", w: "Treatment Plant Operator: real plant case studies and exam study guides." },
+  { n: "CPHEEO manuals", u: "https://cpheeo.gov.in", t: "Standards", c: "region", w: "Indian manual on sewerage and sewage treatment, with design norms." },
+  { n: "CPCB", u: "https://cpcb.nic.in", t: "Standards", c: "region", w: "India's discharge standards, STP reports and monitoring data." },
+  { n: "Google Scholar", u: "https://scholar.google.com", t: "Search", c: "papers", w: "Set alerts for membrane bioreactor, constructed wetland and nutrient removal." },
+  { n: "Semantic Scholar", u: "https://www.semanticscholar.org", t: "Search", c: "papers", w: "Paper search with AI-written summaries and citation graphs." }
+];
+const RELEVANT = /wastewater|waste water|sewage|sewer|sludge|membrane|\bMBR\b|effluent|treatment plant|biosolid|nutrient|reuse|reclaimed|\bSTP\b|activated|anammox|filtration|aeration|digest|nitrogen|phosph/i;
+const SPAM = /market size|market share|market report|market growth|\bCAGR\b|forecast to 20|market analysis|market research/i;
+/* Plant profiles. Only facts found in public sources are stated; anything missing is left for the live check. */
+const NA = "Not confirmed in this page. Live lookup is available in the Claude version.";
+const PLANTS = [
+  { n: "Sulaibiya Wastewater Treatment & Reclamation Plant", co: "Kuwait", tech: "Membrane bioreactor (MBR) based reclamation. Listed by The MBR Site as one of the world's large MBR plants.", cap: "600,000 m³/day after expansion (first designed at roughly 375,000 to 425,000 m³/day; sources differ). Commissioned 2004 to 2005.", op: "Kuwait Ministry of Public Works lists it among its operated stations.", note: "Largest MBR-type plant of its time and a reference case for reuse in the Gulf." },
+  { n: "Doha West Sewage Treatment Works", co: "Qatar", tech: NA, cap: "Built at 135,000 m³/day and expanded to 175,500 m³/day. Serves about 650,000 inhabitants.", op: "Ashghal (Public Works Authority) project.", note: "Reported to recycle 100% of its treated water for reuse." },
+  { n: "Doha North Sewage Treatment Works", co: "Qatar", tech: NA, cap: "Phase one designed for a peak of up to 244,000 m³/day.", op: "Ashghal (Public Works Authority) project.", note: "Part of Qatar's programme to raise treated-water output." },
+  { n: "Lusail Sewage Treatment Plant", co: "Qatar", tech: NA, cap: NA, op: NA, note: "Serves Lusail City." },
+  { n: "Jebel Ali Sewage Treatment Plant", co: "UAE", tech: NA, cap: "Raised from 300,000 to 675,000 m³/day (Phase 2 completed May 2019). A further expansion to 1 million m³/day is planned.", op: "Dubai Municipality. The expansion is planned as a 30-year build-operate-transfer PPP, with award targeted for Q3 2027.", note: "One of the largest sewage plants in the region." },
+  { n: "Al Haer Sewage Treatment Plant, Riyadh", co: "Saudi Arabia", tech: NA, cap: "200,000 m³/day initial capacity, listed for commissioning in 2026 in the national 7-year statement.", op: "National Water Company (NWC) programme under MEWA.", note: "Part of Riyadh's expansion; the region already has more than 12 plants." },
+  { n: "NWC sewage plant operation contracts", co: "Saudi Arabia", tech: NA, cap: "51 more existing plants, close to 888,000 m³/day in total, were due to go to tender in 2026.", op: "NWC contracts long-term operation. A partnership of Armada and Zhangzhou United Waters won a US$348 million contract for nine plants in the Northern Cluster.", note: "Shows how Saudi Arabia is moving plant operation to private operators." },
+  { n: "Al Ansab Sewage Treatment Plant", co: "Oman", tech: NA, cap: "125,000 m³/day after Phase II (2018). A Phase III expansion followed.", op: "Haya Water, Oman's wastewater utility.", note: "Main treatment plant serving Muscat." },
+  { n: "Okhla Sewage Treatment Plant, Delhi", co: "India", tech: "Reported as an A2O (anaerobic, anoxic, oxic) biological nutrient removal process. SUEZ (Degrémont) built it with a reuse component.", cap: "564,000 m³/day (124 MGD, about 564 MLD), serving roughly 40 lakh people. About 182,000 m³/day is planned for non-potable reuse. Reported cost ₹666 crore.", op: "Delhi Jal Board. SUEZ won the contract to build and operate the plant.", note: "Billed as Asia's largest sewage treatment plant, with inauguration reported for 30 September 2025 under the Yamuna action plan." },
+  { n: "Amberpet STP, Hyderabad", co: "India", tech: "Upflow anaerobic sludge blanket (UASB), described as one of the largest UASB plants in Asia.", cap: "339 MLD.", op: "Hyderabad Metropolitan Water Supply and Sewerage Board (HMWSSB).", note: "The Times of India reported plans for the city's first green hydrogen plant at this site." },
+  { n: "Mumbai large STPs (Worli, Bandra, Dharavi, Versova, Malad, Ghatkopar, Bhandup)", co: "India", tech: NA, cap: "The seven planned plants can treat about 2,464 million litres a day together.", op: "Brihanmumbai Municipal Corporation (BMC).", note: "Delays in the seven projects pushed costs up, and BMC has sought land to expand Worli." },
+  { n: "Bengaluru STPs, including Koramangala and Challaghatta (KC) Valley", co: "India", tech: NA, cap: "34 STPs with about 1,348.5 MLD installed capacity. The KC Valley plant is made up of three STPs totalling about 440 MLD.", op: "Bengaluru Water Supply and Sewerage Board (BWSSB).", note: "BWSSB plans to upgrade 20 of the 34 plants to meet NGT norms and to nearly double treated-water capacity by 2029." },
+  { n: "Jajmau STP, Kanpur", co: "India", tech: NA, cap: "130 MLD.", op: "Under the National Mission for Clean Ganga (Namami Gange).", note: "Rehabilitated with new civil and electro-mechanical works, biogas power, chlorination and online effluent monitoring (OCEMS)." },
+  { n: "Namami Gange hybrid annuity STPs", co: "India", tech: "Technology-neutral contracts, so plants differ by site.", cap: "One sanctioned package covers 13 STPs with 177.6 MLD in total (₹842 crore). A separate 135 MLD STP is under way at Saharanpur.", op: "National Mission for Clean Ganga, with private developers paid under the hybrid annuity PPP model.", note: "The main route for building new sewage capacity along the Ganga and Yamuna." },
+  { n: "Koyambedu and Kodungaiyur reuse plants, Chennai", co: "India", tech: "Tertiary treatment followed by reverse osmosis (TTRO) on treated sewage, for industrial reuse.", cap: "45 MLD each. Koyambedu also has three STPs of 34, 60 and 120 MLD, 214 MLD in total.", op: "Chennai Metropolitan Water Supply and Sewerage Board (CMWSSB). The Koyambedu plant was a design-build-operate contract with IDE.", note: "Among the largest wastewater reuse plants in India, supplying industry." },
+  { n: "East Kolkata Wetlands, Kolkata", co: "India", tech: "Natural wetland treatment. Kolkata's sewage flows into fish ponds and farmland, where sunlight, algae and bacteria treat it.", cap: NA, op: NA, note: "A Ramsar-listed wetland system that treats the city's sewage with very little energy." },
+  { n: "Tubli Wastewater Treatment Plant", co: "Bahrain", tech: NA, cap: "Expansion aimed to double capacity from about 200,000 m³/day.", op: NA, note: "Bahrain's main plant. The upgrade also targets resilience to floods and earthquakes." }
+].map(p => {
+  const facts = { Technology: p.tech, Capacity: p.cap, "Owner / operator": p.op };
+  const known = Object.entries(facts).filter(e => e[1] !== NA).map(e => e[0] + ": " + e[1]).join(" ");
+  return { id: "plant-" + hash(p.n), kind: "plant", title: p.n, source: p.co, tag: p.co, cat: "region", topic: "region", facts, explain: (known ? known + " " : "") + (p.note || ""), _snip: known + " " + (p.note || ""), q: p.n + " " + p.co };
+});
+const COUNTRIES = ["All", "India", "Qatar", "UAE", "Saudi Arabia", "Kuwait", "Oman", "Bahrain"];
+const COUNTRY_RX = { "Qatar": /qatar|doha|lusail|ashghal/i, "UAE": /dubai|abu dhabi|uae|sharjah|emirates/i, "Saudi Arabia": /saudi|riyadh|jeddah|nwc|national water/i, "Kuwait": /kuwait/i, "Oman": /oman|muscat|haya/i, "Bahrain": /bahrain/i, "India": /india|delhi|mumbai|bengaluru|bangalore|hyderabad|chennai|kolkata|kanpur|ganga|namami|bwssb|\bbmc\b|jal board/i };
+const KEY = "waterline.v1", LKEY = "waterline.lib.v1", WKEY = "waterline.web.v1";
+/* Sources the online search is limited to: agencies, professional bodies, publishers, universities. */
+const TRUSTED = ["epa.gov", "who.int", "wef.org", "iwa-network.org", "iwapublishing.com", "sciencedirect.com", "ncbi.nlm.nih.gov", "nature.com", "springer.com", "mdpi.com", "wiley.com", "tandfonline.com", "frontiersin.org", "usgs.gov", "unep.org", "worldbank.org", "waterrf.org", "thembrsite.com", "sswm.info", "nptel.ac.in", "ocw.tudelft.nl", "ocw.mit.edu", "cpheeo.gov.in", "cpcb.nic.in", "libretexts.org", "pubs.acs.org", "rsc.org"];
+/* Core concepts: written lessons that open inside the page (typical ranges; plants differ). */
+const PRIMERS = [
+  { id: "p-asp", cat: "bio", title: "Activated sludge in one page",
+    explain: "Activated sludge is a living treatment system. Bacteria in the aeration tank use oxygen to consume organic matter and form flocs that can be separated from the water. In a conventional plant the flocs settle in a clarifier; in an MBR membranes hold them back. Part of the sludge is returned to keep enough biomass, and the surplus is wasted to control the age of the sludge.",
+    take: "Your levers are oxygen, biomass concentration, sludge age and return rate.",
+    deep: { points: ["MLSS is the mass of suspended solids in the aeration tank (mg/L); MLVSS is the volatile, mostly biological part of it.", "Sludge retention time (SRT, or sludge age) is how long biomass stays in the system, and it is set mainly by how much you waste each day.", "F/M ratio is food (BOD load) per unit of biomass per day: low F/M favours nitrification and older sludge, high F/M gives faster growth.", "Dissolved oxygen in aerobic zones is commonly held around 1.5 to 2.5 mg/L; too low risks bulking and poor nitrification, too high wastes energy.", "RAS returns settled or concentrated sludge to the tank so the biomass is not washed out."],
+      plant: "In an MBR you can run much higher MLSS and a longer SRT than a conventional plant, because membranes rather than a clarifier retain the solids. That gives a compact tank and good nitrification, but it also raises oxygen demand and mixed-liquor viscosity, which affects aeration efficiency and fouling.",
+      study: ["SRT and wasting calculation", "F/M and loading rates", "Oxygen transfer and the alpha factor"],
+      check: "If you double the daily wasting rate and nothing else changes, what happens to SRT, and what could that do to nitrification?" } },
+  { id: "p-mbr", cat: "mbr", title: "How an MBR works",
+    explain: "A membrane bioreactor combines activated sludge with ultrafiltration or microfiltration membranes. Water is drawn through the membranes under gentle suction while flocs, bacteria and most suspended solids stay behind. This replaces the secondary clarifier and usually the tertiary filters, gives very low turbidity and suspended solids in the permeate, and lets the biological tank run at a much higher biomass concentration.",
+    take: "Membranes do the separating, so settling quality no longer limits the plant.",
+    deep: { points: ["Typical pore sizes are roughly 0.03 to 0.4 micrometres, so bacteria are largely retained and the permeate is very clear.", "Submerged membranes sit in the bioreactor or a separate membrane tank; side-stream membranes sit outside and the sludge is pumped through them.", "Flux is permeate flow per membrane area (L/m²·h, or LMH). Plants usually run well below the maximum to keep fouling manageable.", "Coarse-bubble air scouring shakes foulants off the membrane surface, and it is often the largest energy use after biological aeration.", "Fine screening ahead of the membranes (commonly about 1 to 3 mm) protects them from hair, fibres and debris."],
+      plant: "Watch flux, permeability and transmembrane pressure (TMP) together. A steady rise in TMP at constant flux, or falling permeability, is the early signal that cleaning, or an upstream problem such as screens, mixed-liquor quality or temperature, needs attention.",
+      study: ["Hollow fibre vs flat sheet membranes", "Relaxation and backwash cycles", "Permeability and temperature correction"],
+      check: "Why does an MBR not need the sludge to settle well, and which property of the mixed liquor matters more instead?" } },
+  { id: "p-foul", cat: "mbr", title: "Membrane fouling and cleaning",
+    explain: "Fouling is material building up on or inside the membrane so water passes less easily. Some of it is loose cake that comes off with relaxation, backwash or air scouring. Some is stickier and needs chemical cleaning. The main drivers are microbial products (EPS and SMP), fine colloids and, in some waters, mineral scaling.",
+    take: "Manage fouling by keeping the mixed liquor healthy and cleaning on schedule, not just by cleaning harder.",
+    deep: { points: ["Reversible fouling comes off with physical cleaning, irreversible fouling needs chemicals, and irrecoverable fouling stays and slowly ages the membrane.", "Organic and biological fouling is usually treated with sodium hypochlorite; mineral scale such as calcium, iron or struvite is treated with an acid such as citric acid.", "Maintenance cleans are short, low-strength and frequent; recovery cleans are longer and stronger. Follow the supplier's limits for concentration, time and temperature.", "Cold water, high MLSS, low DO, foaming, grease and sudden load shocks can all raise the fouling rate.", "Log TMP, permeability and every clean: the pattern shows whether cleaning is actually working."],
+      plant: "If permeability does not recover after a clean, look upstream: screens passing fibres, chemicals carried into the biology, or an unhealthy sludge with high soluble EPS.",
+      study: ["EPS and SMP", "Maintenance vs recovery cleaning", "Critical flux"],
+      check: "A clean restores permeability for only a few days each time. Name two upstream causes you would check before cleaning more often." } },
+  { id: "p-n", cat: "bio", title: "Nitrogen removal: nitrify, then denitrify",
+    explain: "Nitrogen is removed in two biological steps. Nitrification, in aerobic conditions, converts ammonia to nitrate using oxygen. Denitrification, in anoxic conditions, converts nitrate to nitrogen gas using organic carbon. Plants arrange tanks and internal recycles so both steps happen in sequence.",
+    take: "The aerobic zone makes nitrate; the anoxic zone with carbon turns it into gas.",
+    deep: { points: ["Oxidising 1 g of ammonia-N uses about 4.57 g of oxygen and consumes roughly 7.1 g of alkalinity as CaCO₃.", "Denitrification gives back about 2.86 g of oxygen equivalent and about 3.6 g of alkalinity per g of nitrate-N, so it also helps stabilise pH.", "Nitrifiers grow slowly, so they need a long enough sludge age, adequate oxygen and temperatures that are not too low.", "Denitrification needs readily biodegradable carbon; if influent carbon is short, an external source such as methanol, ethanol or acetate may be dosed.", "The internal mixed-liquor recycle from the aerobic to the anoxic zone sets how much nitrate gets denitrified."],
+      plant: "If effluent nitrate is high, check anoxic conditions: DO carried over with the recycle, carbon availability and mixing. If ammonia is high, check aerobic DO, SRT, alkalinity and any inhibitory inflow.",
+      study: ["MLE and anoxic-aerobic configurations", "Anammox and shortcut nitrogen removal", "Alkalinity balance"],
+      check: "Effluent ammonia is fine but nitrate is high. Which zone and which control would you look at first?" } },
+  { id: "p-p", cat: "bio", title: "Phosphorus removal: chemical or biological",
+    explain: "Phosphorus is removed chemically or biologically. Chemical removal adds iron or aluminium salts (or lime) so phosphate forms solids that leave with the sludge. Biological removal uses special bacteria (PAOs) that store carbon in an anaerobic zone and then take up extra phosphate in an aerobic zone.",
+    take: "Chemicals are simple and reliable; biology is cheaper but more sensitive.",
+    deep: { points: ["Chemical dosing usually needs more metal than the 1:1 molar ideal because of competing reactions, so dose by measured results and not by stoichiometry alone.", "Biological removal needs volatile fatty acids in the anaerobic zone and little nitrate or oxygen carried into it.", "Iron salts such as ferric chloride also help with sulphide control and sludge conditioning, but they add to sludge mass.", "Phosphorus can be released again from sludge in anaerobic storage, thickeners or digesters, sending load back to the plant in liquors."],
+      plant: "Where ferric chloride is used for conditioning or phosphorus removal, track dose against sludge quantity and effluent phosphate so you can see whether you are over-dosing.",
+      study: ["PAOs and GAOs", "Struvite precipitation", "Chemical sludge production"],
+      check: "Why can sludge handling raise the phosphorus load returning to the plant inlet?" } },
+  { id: "p-lab", cat: "bio", title: "Reading your lab numbers: MLSS, SV30, SVI, SRT",
+    explain: "A handful of numbers tell you how a biological plant is behaving. MLSS shows how much biomass is in the tank. SV30 and SVI describe how well it settles. SRT says how old the sludge is. F/M compares the incoming load with the biomass available to treat it. Read them together and as trends, not one at a time.",
+    take: "One number is a snapshot; the trend across several tells the story.",
+    deep: { points: ["SVI = SV30 (mL/L) ÷ MLSS (g/L), reported in mL/g. As a rough guide, below about 100 settles well and above about 150 suggests bulking.", "SV30 is the volume the sludge occupies after 30 minutes of settling in a 1 L cylinder.", "SRT is roughly the sludge mass in the system divided by the sludge mass leaving each day, including solids lost in the effluent.", "In an MBR, settling matters far less for separation, but SV30 still tracks sludge character, foaming and filament problems.", "Compare against your own plant's history and design values, because plants differ."],
+      plant: "Log MLSS, MLVSS, SV30 and SRT daily and chart them beside TMP and permeability. Changes in sludge character often show in lab numbers days before the membranes complain.",
+      study: ["Sludge volume index", "SRT control strategies", "MLVSS to MLSS ratio"],
+      check: "SV30 is 300 mL/L at MLSS 3,000 mg/L. What is the SVI, and is the sludge settling well?" } },
+  { id: "p-sludge", cat: "sludge", title: "Sludge thickening and dewatering",
+    explain: "Waste sludge is mostly water. Thickening raises its solids content, stabilisation such as digestion reduces odour and pathogens, and dewatering turns it into a cake that is cheaper to haul. Conditioning chemicals such as polymer, ferric chloride and lime help solids hold together so water can be squeezed out.",
+    take: "Good conditioning, not just a bigger machine, drives cake dryness.",
+    deep: { points: ["Cake dryness varies widely with sludge type, age and conditioning; plants report anything from about 20% to well over 30% dry solids depending on the machine.", "Polymer dose is set by jar testing and cake results; over-dosing can blind cloths or leave sticky deposits.", "Ferric chloride with lime gives a more rigid, free-draining cake in a filter press but increases the mass of solids to dispose of.", "Poor settleability, young sludge or lots of fines can lower cake dryness.", "Track dose per tonne of dry solids, cake dryness and filtrate quality, not just run time."],
+      plant: "A dosing system works best when it follows feed solids and flow, so chemical per dry-solids tonne stays steady. Record dose, feed solids and cake dryness together so you can see what each change did.",
+      study: ["Capillary suction time and jar tests", "Polymer conditioning", "Filter press cycle design"],
+      check: "Cake dryness dropped from 28% to 22% after a change in feed sludge. List three things you would check." } },
+  { id: "p-trouble", cat: "ops", title: "Bulking, foaming and other upsets",
+    explain: "Most activated-sludge upsets show up as settling, foam or clarity problems. The cause is often visible under the microscope, or in the pattern of lab numbers, before it gets serious.",
+    take: "Match the symptom to the likely cause, then confirm under the microscope.",
+    deep: { points: ["Filamentous bulking: low DO, low F/M, a nutrient shortage (nitrogen or phosphorus), septic or sulphide-rich feed, or low pH can favour filaments.", "Foam: Nocardia-type and Microthrix organisms, grease and surfactants; long SRT and trapped scum often make it worse.", "Rising sludge in a clarifier is often denitrification releasing nitrogen gas; a shorter blanket time or lower nitrate helps.", "Pin floc and turbid effluent often point to very old sludge, toxic shock or too little floc-forming material.", "In an MBR, foam and filamentous growth also raise fouling, so catch them early."],
+      plant: "Keep a simple symptom, likely cause, first check list for your shift team, and do a microscope or foam observation whenever settling or TMP behaviour changes.",
+      study: ["Filament identification", "Selector design", "Foam control strategies"],
+      check: "Sludge suddenly rises in a clarifier on a warm afternoon with high nitrate. What is the likely mechanism?" } },
+  { id: "p-wet", cat: "reuse", title: "Wetlands and ponds: nature as the process",
+    explain: "Ponds and wetlands treat water slowly using sunlight, plants and microbes. Solids settle, bacteria break down organic matter, algae supply oxygen through photosynthesis, plants and sediments take up nutrients, and sunlight and long detention times reduce pathogens. They need land and time but little energy.",
+    take: "Low energy, large land, long retention.",
+    deep: { points: ["Algae and bacteria work as a pair: algae release oxygen by day, and bacteria use it to oxidise organics and release CO₂ that algae need.", "Retention times are measured in days, not hours, so land area drives performance.", "The East Kolkata Wetlands is a well-known sewage-fed system supporting fish farming and vegetable growing, and it was designated a Ramsar site in 2002.", "Performance varies with season, loading, temperature, sunlight and how evenly flow is distributed.", "Constructed wetlands add plants and gravel beds for more controlled treatment and are widely used for polishing and small communities."],
+      plant: "Compared with an MBR, a wetland trades energy and footprint for land and time. The two can complement each other, for example polishing effluent or adding habitat and reuse value.",
+      study: ["Waste stabilisation ponds", "Constructed wetland types", "Wastewater-fed aquaculture"],
+      check: "Which factors would reduce pond performance in winter, and why?" } }
+];
+
+/* ---------- state ---------- */
+let mcp = null, sample = null;
+const LIVE = typeof claude !== "undefined";
+let items = [], libItems = [], lastRefresh = 0, newSince = 0, busy = false;
+let gccCountry = "All", cat = "all", query = "", sheetItem = null, askDraft = "", askFocus = false;
+const web = {};
+const cardNodes = new Map();
+
+/* ---------- tiny helpers ---------- */
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  if (props) for (const k in props) {
+    const v = props[k]; if (v == null || v === false) continue;
+    if (k === "class") e.className = v; else if (k === "text") e.textContent = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "style") e.style.cssText = v; else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) { if (kid == null || kid === false) continue; e.append(kid.nodeType ? kid : document.createTextNode(String(kid))); }
+  return e;
+}
+const $ = (id) => document.getElementById(id);
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const safe = (u) => /^https:\/\//.test(u || "") ? u : "#";
+function hash(s) { let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return (x >>> 0).toString(36); }
+function rng(seed) { let a = parseInt(seed, 36) || 1; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function rel(ts) {
+  if (!ts) return "";
+  const d = (Date.now() - ts) / 86400000;
+  if (d < 1 / 24) return "just now"; if (d < 1) return Math.round(d * 24) + "h ago";
+  if (d < 2) return "yesterday"; if (d < 30) return Math.round(d) + "d ago";
+  return new Date(ts).toLocaleDateString([], { day: "numeric", month: "short" });
+}
+function stripHtml(s) { try { return (new DOMParser().parseFromString(s || "", "text/html").body.textContent || "").replace(/\s+/g, " ").trim(); } catch (e) { return ""; } }
+
+/* ---------- storage (per-device convenience only) ---------- */
+function load() {
+  try {
+    const j = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (j && Array.isArray(j.items)) { items = j.items; lastRefresh = j.last || 0; }
+  } catch (e) { /* storage may be unavailable */ }
+}
+function buildLib() {
+  const base = LIB.map(l => ({ id: "lib-" + hash(l.u), kind: "resource", title: l.n, source: "Study site", tag: l.t, url: l.u, cat: l.c, explain: l.w }))
+    .concat(PLANTS.map(p => Object.assign({}, p, { facts: Object.assign({}, p.facts) })))
+    .concat(PRIMERS.map(p => ({ id: "lib-" + p.id, kind: "primer", title: p.title, source: "Lesson", tag: "Core concept", cat: p.cat, explain: p.explain, take: p.take, deep: p.deep })));
+  let st = {};
+  try { st = JSON.parse(localStorage.getItem(LKEY) || "{}"); } catch (e) { /* storage may be unavailable */ }
+  base.forEach(i => { const s = st[i.id]; if (s) { if (s.saved) i.saved = true; if (s.deep && i.kind === "resource") i.deep = s.deep; if (s.more) i.more = s.more; if (s.dive) i.dive = s.dive; if (s.live) i.live = s.live; } });
+  libItems = base;
+}
+function saveLib() {
+  try {
+    const o = {};
+    libItems.forEach(i => { if (i.saved || i.more || i.dive || i.live || (i.kind === "resource" && i.deep)) o[i.id] = { saved: !!i.saved, deep: i.kind === "resource" ? i.deep : undefined, more: i.more, dive: i.dive, live: i.live }; });
+    localStorage.setItem(LKEY, JSON.stringify(o));
+  } catch (e) { /* ignore */ }
+}
+function loadWeb() {
+  try { const j = JSON.parse(localStorage.getItem(WKEY) || "{}"); for (const k in j) web[k] = { state: "done", brief: j[k].brief || null, items: j[k].items || [], err: "" }; } catch (e) { /* storage may be unavailable */ }
+}
+function saveWeb() {
+  try {
+    const keys = Object.keys(web).filter(k => web[k].state === "done" && (web[k].items.length || web[k].brief)).slice(-12), o = {};
+    keys.forEach(k => { o[k] = { brief: web[k].brief, items: web[k].items }; });
+    localStorage.setItem(WKEY, JSON.stringify(o, (k, v) => k[0] === "_" ? undefined : v));
+  } catch (e) { /* ignore */ }
+}
+function save() {
+  saveLib(); saveWeb();
+  try {
+    const keep = items.filter(i => i.saved || i.explain).concat(items.filter(i => !i.saved && !i.explain)).slice(0, 260);
+    localStorage.setItem(KEY, JSON.stringify({ items: keep, last: lastRefresh }, (k, v) => k[0] === "_" ? undefined : v));
+  } catch (e) { /* ignore */ }
+}
+
+/* ---------- art ---------- */
+let gid = 0;
+function art(topic, seed, kind) {
+  const NS = "http://www.w3.org/2000/svg", W = 400, H = 150, [c1, c2] = COL(topic), r = rng(seed);
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("preserveAspectRatio", "xMidYMid slice"); svg.setAttribute("aria-hidden", "true");
+  const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
+  const id = "g" + (gid++), defs = el("defs", {}), lg = el("linearGradient", { id, x1: 0, y1: 0, x2: 1, y2: 1 }, defs);
+  el("stop", { offset: 0, "stop-color": c1 }, lg); el("stop", { offset: 1, "stop-color": c2 }, lg);
+  el("rect", { width: W, height: H, fill: `url(#${id})` });
+  const wh = (o) => ({ stroke: "#fff", "stroke-opacity": o, fill: "none", "stroke-linecap": "round" });
+  const kindKey = kind === "paper" ? "papers" : topic;
+  if (kindKey === "mbr") { for (let i = 0; i < 44; i++) { const x = i * 9.3 + r() * 3, y1 = r() * H * .45, y2 = y1 + H * .3 + r() * H * .4; el("line", { x1: x, y1, x2: x, y2, "stroke-width": 2.4, ...wh(.16 + r() * .3) }); } for (let i = 0; i < 12; i++) el("circle", { cx: r() * W, cy: H * .75 + r() * H * .25, r: 2 + r() * 3, fill: "#fff", "fill-opacity": .35 }); }
+  else if (kindKey === "bio") { for (let i = 0; i < 26; i++) { const rr = 4 + r() * 24; el("circle", { cx: r() * W, cy: r() * H, r: rr, "stroke-width": 1.6, ...wh(.35), fill: "#fff", "fill-opacity": .07 }); } }
+  else if (kindKey === "sludge") { for (let b = 0; b < 5; b++) { const base = H * (.2 + b * .17), ph = r() * 6; let d = `M0 ${H} L0 ${base}`; for (let x = 0; x <= W; x += 20) d += ` L${x} ${(base + Math.sin(x / 38 + ph) * 9).toFixed(1)}`; d += ` L${W} ${H} Z`; el("path", { d, fill: "#fff", "fill-opacity": .07 + b * .035 }); } }
+  else if (kindKey === "ops") { const pts = []; for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) pts.push([30 + i * 68 + (r() - .5) * 18, 28 + j * 46 + (r() - .5) * 14]); pts.forEach((p, i) => { const q = pts[(i + 1 + Math.floor(r() * 3)) % pts.length]; el("line", { x1: p[0], y1: p[1], x2: q[0], y2: q[1], "stroke-width": 1.4, ...wh(.28) }); }); pts.forEach(p => el("circle", { cx: p[0], cy: p[1], r: 4, fill: "#fff", "fill-opacity": .75 })); }
+  else if (kindKey === "reuse") { const cx = 270 + r() * 60, cy = 70; for (let i = 1; i < 8; i++) el("circle", { cx, cy, r: i * 17, "stroke-width": 1.8, ...wh(.32 - i * .03) }); el("path", { d: `M40 110 C 90 50, 160 50, 210 100`, "stroke-width": 3, ...wh(.55) }); el("path", { d: "M198 88 L212 101 L192 106", "stroke-width": 3, ...wh(.55) }); }
+  else if (kindKey === "region") { for (let i = 0; i < 5; i++) { let d = `M0 ${40 + i * 22}`; for (let x = 0; x <= W; x += 25) d += ` L${x} ${(40 + i * 22 + Math.sin(x / 30 + i + r()) * 8).toFixed(1)}`; el("path", { d, "stroke-width": 2, ...wh(.2 + i * .06) }); } el("circle", { cx: 310, cy: 36, r: 22, fill: "#fff", "fill-opacity": .85 }); }
+  else if (kindKey === "papers") { for (let i = 0; i < 9; i++) { const w = 120 + r() * 220; el("rect", { x: 28, y: 16 + i * 14, width: w, height: 6, rx: 3, fill: "#fff", "fill-opacity": i === 2 ? .7 : .2 }); } }
+  else { for (let i = 0; i < 40; i++) el("circle", { cx: (i % 10) * 42 + 20, cy: Math.floor(i / 10) * 40 + 24, r: 2.4, fill: "#fff", "fill-opacity": .3 }); }
+  return svg;
+}
+
+/* ---------- Firecrawl + Claude plumbing ---------- */
+async function call(tool, input) {
+  try { return await mcp.callTool(FC, tool, input); }
+  catch (e) { if (e && e.retryable) { await sleep(e.retryAfterMs || 1500); return await mcp.callTool(FC, tool, input); } throw e; }
+}
+function errText(e) {
+  switch (e && e.code) {
+    case "approval_required": case "consent_required": case "not_in_manifest": return "Firecrawl access wasn't allowed. Tap Refresh and choose Allow.";
+    case "server_not_connected": case "server_not_found": return "Firecrawl isn't connected. Add it under Settings → Connectors.";
+    case "needs_reauth": return "Reconnect Firecrawl under Settings → Connectors.";
+    case "not_granted": case "capability_disabled": return "Claude summaries aren't available in this view.";
+    case "rate_limited": return "Too many requests. Wait a moment and try again.";
+    case "server_unavailable": case "upstream_error": return "The service didn't respond. Try again in a moment.";
+    default: return (e && e.message) ? String(e.message).slice(0, 140) : "Something went wrong.";
+  }
+}
+async function pool(jobs, n, tick) {
+  const out = new Array(jobs.length); let next = 0, done = 0;
+  async function worker() { while (next < jobs.length) { const i = next++; try { out[i] = { ok: true, v: await jobs[i]() }; } catch (e) { out[i] = { ok: false, e }; } tick && tick(++done, jobs.length); } }
+  await Promise.all(Array.from({ length: Math.min(n, jobs.length) }, worker));
+  return out;
+}
+
+/* ---------- feed parsing ---------- */
+async function loadFeed(f) {
+  const r = await call("firecrawl_scrape", { url: f.url, objective: "Read an RSS feed of wastewater treatment news for a personal learning page", formats: ["rawHtml"], maxAge: 1800000 });
+  const p = r.payload || {}; const raw = p.rawHtml || (p.data && p.data.rawHtml) || "";
+  let doc = new DOMParser().parseFromString(raw, "text/xml");
+  if (doc.querySelector("parsererror")) doc = new DOMParser().parseFromString(raw, "text/html");
+  const out = [];
+  doc.querySelectorAll("item").forEach(it => {
+    const g = (n) => { const x = it.querySelector(n); return x ? x.textContent.trim() : ""; };
+    let title = stripHtml(g("title")); const url = g("link") || g("guid"); if (!title || !/^https:\/\//.test(url)) return;
+    const srcEl = it.querySelector("source"); const source = srcEl ? srcEl.textContent.trim() : f.source;
+    if (srcEl && title.endsWith(" - " + source)) title = title.slice(0, -(source.length + 3));
+    if (f.filter && (!RELEVANT.test(title) || SPAM.test(title))) return;
+    const ts = Date.parse(g("pubDate")) || 0;
+    const o = { id: hash(url), title, url, source, date: ts, kind: f.kind || "article", cat: f.cat };
+    if (f.kind === "paper") { const m = stripHtml(g("description")).match(/Author\(s\):\s*(.+)$/); o.meta = m ? "By " + m[1].slice(0, 160) : ""; }
+    out.push(o);
+  });
+  out.sort((a, b) => b.date - a.date);
+  return out.slice(0, f.limit || 10);
+}
+async function loadVideos(v) {
+  const r = await call("firecrawl_search", { query: v.query, objective: "Find YouTube videos that teach wastewater treatment concepts", includeDomains: ["youtube.com"], limit: 5 });
+  const web = (r.payload && r.payload.data && r.payload.data.web) || [];
+  return web.filter(w => /^https:\/\//.test(w.url || "")).map(w => ({ id: hash(w.url), title: stripHtml(w.title), url: w.url, source: "YouTube", date: 0, kind: "video", cat: "video", topic: v.topic, desc: stripHtml(w.description || "").slice(0, 220) }));
+}
+
+/* ---------- refresh ---------- */
+function setStatus(t, cls) { const s = $("status"); s.textContent = t || ""; s.className = "status" + (cls ? " " + cls : ""); }
+function setBusyUI(on, label) { const b = $("refresh"); b.disabled = on; b.replaceChildren(on ? h("span", { class: "spin" }) : "", h("span", { id: "rlabel", text: label || "Refresh" })); }
+async function refresh() {
+  if (busy) return;
+  if (!mcp) { setStatus("Open this page inside Claude, with the Firecrawl connector on, to refresh.", "warn"); return; }
+  busy = true; newSince = lastRefresh; setBusyUI(true, "Fetching…"); setStatus("");
+  const jobs = [...FEEDS.map(f => () => loadFeed(f)), ...VIDEOS.map(v => () => loadVideos(v))];
+  const res = await pool(jobs, 4, (d, n) => setBusyUI(true, `Fetching ${d}/${n}`));
+  const fresh = res.filter(r => r.ok).flatMap(r => r.v); const fails = res.filter(r => !r.ok);
+  const seen = new Set(), byId = new Map(items.map(i => [i.id, i]));
+  let added = 0;
+  for (const n of fresh) {
+    const key = n.title.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 60);
+    if (seen.has(key)) continue; seen.add(key);
+    const old = byId.get(n.id);
+    if (old) { if (!old.date && n.date) old.date = n.date; continue; }
+    n.added = Date.now(); items.push(n); byId.set(n.id, n); added++;
+  }
+  items.sort((a, b) => (b.date || b.added || 0) - (a.date || a.added || 0));
+  if (fresh.length) lastRefresh = Date.now();
+  save(); render();
+  if (fails.length === res.length) { setStatus(errText(fails[0].e), "crit"); }
+  else if (fails.length) { setStatus(`${added} new · ${fails.length} of ${res.length} sources didn't answer`, "warn"); }
+  else setStatus(added ? `${added} new item${added > 1 ? "s" : ""} added` : "Already up to date", "ok");
+  busy = false; setBusyUI(false);
+  if (sample) autoExplain();
+}
+
+/* ---------- explanations ---------- */
+async function fetchText(item) {
+  if (item._text) return item._text;
+  let md = "", host = "";
+  try {
+    const r = await call("firecrawl_scrape", { url: item.url, objective: "Read this page so it can be explained to a wastewater plant operator who is studying for an M.Tech", formats: ["markdown"], onlyMainContent: true, maxAge: 86400000 });
+    const p = r.payload || {}; md = p.markdown || "";
+    try { host = new URL((p.metadata && p.metadata.url) || item.url).hostname; } catch (e) { host = ""; }
+  } catch (e) { if (e && (e.code === "approval_required" || e.code === "consent_required" || e.code === "server_not_connected")) throw e; }
+  if (md.length > 500 && !/(^|\.)google\.com$/.test(host)) { item._text = { text: md.slice(0, 9000), limited: false }; return item._text; }
+  if (item.kind === "video" && item.desc) { item._text = { text: item.title + "\n" + item.desc, limited: true }; return item._text; }
+  const s = await call("firecrawl_search", { query: item.title, objective: "Find background text for a headline so it can be explained accurately", limit: 3 });
+  const web = (s.payload && s.payload.data && s.payload.data.web) || [];
+  item._text = { text: web.map(w => w.title + "\n" + (w.description || "")).join("\n\n"), limited: true };
+  return item._text;
+}
+async function ask(prompt, tier) {
+  let out = await sample.json(prompt, tier === "default" ? {} : { modelTier: "quick" });
+  if (typeof out === "string") { const m = out.match(/\{[\s\S]*\}/); out = m ? JSON.parse(m[0]) : null; }
+  if (!out || typeof out !== "object") throw new Error("Unreadable answer");
+  return out;
+}
+const WHO = "The reader runs operations at a membrane bioreactor (MBR) sewage treatment plant and is studying an M.Tech in Environment Engineering.";
+async function ensureExplain(item) {
+  if (item.explain || item._busy || !sample) return;
+  item._busy = "explain"; item._err = ""; touch(item);
+  try {
+    const t = await fetchText(item);
+    const prompt = `${WHO}
+Return ONLY a JSON object: {"explain": string, "takeaway": string}.
+"explain": 4 to 6 plain sentences (about 70 to 110 words): what this is about, the key finding or event with any numbers that appear in the text, and why it matters for wastewater treatment practice. No hype, no filler.
+"takeaway": one sentence under 20 words.
+Use only facts present in the text. ${t.limited ? "The text is only search snippets, not the full article: stay cautious, avoid specifics that are not stated, and say in the last sentence that this is based on limited information." : "If the text is thin, say so in the last sentence."}
+Title: ${item.title}
+Source: ${item.source}
+Text:
+${t.text}`;
+    const o = await ask(prompt);
+    item.explain = String(o.explain || "").trim(); item.take = String(o.takeaway || "").trim(); item.limited = !!t.limited;
+    if (!item.explain) throw new Error("Empty explanation");
+  } catch (e) { item._err = errText(e); }
+  finally { item._busy = null; save(); touch(item); }
+}
+async function ensureDeep(item) {
+  if (item.deep || item._busy === "deep" || !sample) return;
+  while (item._busy === "explain") await sleep(300);
+  await ensureExplain(item);
+  if (item._busy) return;
+  item._busy = "deep"; item._err = ""; touch(item);
+  try {
+    const t = await fetchText(item);
+    const spec = item.kind === "resource"
+      ? `"summary": 2 to 3 sentences on what this learning resource is and who it suits.
+"points": 4 to 6 specific things a learner can find there (courses, manuals, tools, sections), only ones that appear in the text.
+"plant": 2 to 3 sentences on how to use it for running an MBR plant and for the M.Tech.
+"study": exactly 3 good starting points or search terms within it.
+"check": one small task to try in a first session.`
+      : `"summary": 2 to 3 sentences.
+"points": 4 to 6 key points, one sentence each, with numbers where the text has them.
+"plant": 2 to 3 sentences on how this applies in practice to running an MBR or activated sludge plant.
+"study": exactly 3 specific terms or topics to read next.
+"check": one question that tests understanding.`;
+    const prompt = `${WHO}
+Return ONLY a JSON object: {"summary": string, "points": string[], "plant": string, "study": string[], "check": string}.
+${spec}
+Use only facts present in the text; where you add general engineering context, keep it clearly general. ${t.limited ? "The text is only snippets, so keep points modest and say so in the summary." : ""}
+Title: ${item.title}
+Source: ${item.source}
+Text:
+${t.text}`;
+    const o = await ask(prompt);
+    item.deep = { summary: String(o.summary || ""), points: [].concat(o.points || []).map(String), plant: String(o.plant || ""), study: [].concat(o.study || []).map(String), check: String(o.check || "") };
+  } catch (e) { item._err = errText(e); }
+  finally { item._busy = null; save(); touch(item); }
+}
+async function autoExplain() {
+  const todo = items.filter(i => i.kind !== "video" && !i.explain).slice(0, 5);
+  let n = 0;
+  for (const it of todo) {
+    n++; setStatus(`Writing explanations ${n}/${todo.length}…`);
+    await ensureExplain(it);
+    if (it._err && /aren't available|wasn't allowed/.test(it._err)) { setStatus(it._err, "warn"); return; }
+  }
+  setStatus("Explanations ready. Tap any card for more.", "ok");
+}
+function touch(item) {
+  const old = cardNodes.get(item.id);
+  if (old && old.isConnected) { const nn = card(item, old.classList.contains("feature")); cardNodes.set(item.id, nn); old.replaceWith(nn); }
+  if (sheetItem && sheetItem.id === item.id) renderSheet();
+}
+
+/* ---------- UI: cards ---------- */
+function label(item) { if (item.tag) return item.tag; const k = item.kind === "paper" ? "papers" : (item.topic || item.cat); return (CAT[k] || {}).label || "Item"; }
+function topicOf(item) { return item.kind === "paper" ? "papers" : (item.topic || item.cat); }
+function card(item, isFeature) {
+  const tp = topicOf(item), c1 = COL(tp)[0];
+  const isNew = newSince && item.added && item.added > newSince;
+  const artBox = h("div", { class: "art" }, art(tp, item.id, item.kind), h("span", { class: "tag", text: label(item) }), isNew ? h("span", { class: "badge-new", text: "NEW" }) : null, item.kind === "video" ? h("span", { class: "play" }) : null);
+  let mid;
+  if (item.explain) mid = [h("p", { class: "expl", text: item.explain }), item.take ? h("p", { class: "take", text: item.take }) : null, item.limited ? h("span", { class: "limited", text: "Based on limited information" }) : null];
+  else if (item._busy === "explain") mid = [h("div", { class: "pending" }, h("span", { class: "spin" }), "Writing the explanation…")];
+  else if (item.kind === "paper" && item.meta) mid = [h("p", { class: "expl", text: item.meta }), sample ? h("button", { class: "btn", type: "button", onclick: () => ensureExplain(item), text: "Explain this" }) : null];
+  else if ((item.kind === "video" || item.kind === "web") && item.desc) mid = [h("p", { class: "expl", text: item.desc })].concat(item.kind === "web" && sample ? [h("button", { class: "btn", type: "button", onclick: () => ensureExplain(item), text: "Explain this" })] : []);
+  else mid = [sample ? h("button", { class: "btn", type: "button", onclick: () => ensureExplain(item), text: "Explain this" }) : null];
+  if (item._err) mid.push(h("span", { class: "err", text: item._err }));
+  if (item.sources) mid.push(h("div", { class: "chipline" }, item.sources.map(x => h("span", { class: "pill", text: x }))));
+  const isLib = item.kind === "primer" || item.kind === "resource" || item.kind === "brief" || item.kind === "plant";
+  const acts = h("div", { class: "actions" },
+    isLib ? h("button", { class: "btn solid", type: "button", onclick: () => openSheet(item, false), text: item.kind === "primer" ? "Open lesson →" : (item.kind === "brief" ? "Ask & explore →" : (item.kind === "plant" ? "Open profile →" : "Open here →")) })
+      : (sample ? h("button", { class: "btn solid", type: "button", onclick: () => openSheet(item, true), text: "Go deeper →" }) : null),
+    (isLib || (item.kind === "web" && sample)) ? null : h("a", { class: "btn", href: safe(item.url), target: "_blank", rel: "noopener noreferrer", text: item.kind === "video" ? "Watch ↗" : "Open ↗" }),
+    h("button", { class: "btn star", type: "button", "aria-pressed": item.saved ? "true" : "false", "aria-label": item.saved ? "Remove from saved" : "Save", onclick: () => { item.saved = !item.saved; save(); touch(item); if (cat === "saved") render(); }, text: item.saved ? "★" : "☆" }));
+  const when = item.date ? rel(item.date) : (item.kind === "video" ? "" : "");
+  const el = h("article", { class: "card" + (isFeature ? " feature" : ""), style: `--c:${c1}` }, artBox,
+    h("div", { class: "body" }, h("div", { class: "meta", text: [item.source, when].filter(Boolean).join(" · ") }), h("h3", { text: item.title }), mid, acts));
+  return el;
+}
+function tile(l) {
+  return h("a", { class: "tile", href: safe(l.u), target: "_blank", rel: "noopener noreferrer", style: `--c:${COL(l.c)[0]}` }, h("span", { class: "t", text: l.t }), h("b", { text: l.n }), h("p", { text: l.w }));
+}
+
+/* ---------- UI: page ---------- */
+function renderChips() {
+  const nav = $("chips"); nav.replaceChildren();
+  CATS.forEach(c => nav.append(h("button", { class: "chip", type: "button", style: c.c ? `--c:${c.c[0]}` : "", "aria-pressed": cat === c.id ? "true" : "false", onclick: () => { cat = c.id; render(); } }, c.c && c.id !== "all" ? h("i") : null, c.label)));
+}
+function matches(i) {
+  if (!query) return true;
+  const hay = [i.title, i.source, i.explain, i.take, i.desc, i.meta, label(i)].join(" ").toLowerCase();
+  return query.toLowerCase().split(/\s+/).every(w => hay.includes(w));
+}
+function section(title, sub, content) { return h("section", { class: "sec" }, h("h2", {}, title, sub ? h("small", { text: sub }) : null), content); }
+function emptyBox(title, text) {
+  return h("div", { class: "empty" }, h("h2", { text: title }), h("p", { text: text }));
+}
+function render() { renderMain(); const wp = webPanel(); if (wp) $("main").append(wp); }
+function renderMain() {
+  renderChips(); cardNodes.clear();
+  const main = $("main"); main.replaceChildren();
+  const lede = $("lede");
+  lede.textContent = items.length ? `${items.length} items · updated ${lastRefresh ? new Date(lastRefresh).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "—"}${newSince && items.some(i => i.added > newSince) ? ` · ${items.filter(i => i.added > newSince).length} new` : ""}` : (LIVE ? "Your personal learning feed for wastewater and environmental engineering. Tap Refresh to pull the latest." : "A learning hub for wastewater and environmental engineering: core lessons, study sites and plant profiles from the GCC and India.");
+  const mk = (i, f) => { const n = card(i, f); cardNodes.set(i.id, n); return n; };
+
+  if (cat === "library") {
+    const pr = libItems.filter(i => i.kind === "primer" && matches(i)), rs = libItems.filter(i => i.kind === "resource" && matches(i));
+    if (!pr.length && !rs.length) { main.append(emptyBox("Nothing matches", "Try a shorter search.")); return; }
+    if (pr.length) main.append(section("Core concepts", "short lessons, read right here", h("div", { class: "grid" }, pr.map(i => mk(i)))));
+    if (rs.length) main.append(section("Study sites", "tap to see what's inside without leaving", h("div", { class: "grid" }, rs.map(i => mk(i)))));
+    return;
+  }
+  if (cat === "gcc") {
+    const rx = COUNTRY_RX[gccCountry];
+    const pl = libItems.filter(i => i.kind === "plant" && (gccCountry === "All" || i.tag === gccCountry) && matches(i));
+    const nw = items.filter(i => i.cat === "gcc" && matches(i) && (!rx || rx.test(i.title + " " + (i.explain || ""))));
+    main.append(h("div", { class: "chipline", style: "margin:0 0 6px" }, COUNTRIES.map(c => h("button", { class: "pill btnpill", type: "button", "aria-pressed": c === gccCountry ? "true" : "false", onclick: () => { gccCountry = c; render(); }, text: c }))));
+    if (pl.length) main.append(section("Plant profiles", "technology, capacity and who runs them", h("div", { class: "grid" }, pl.map(i => mk(i)))));
+    main.append(section("Plant news", nw.length ? nw.length + " stories" : "", nw.length ? h("div", { class: "grid" }, nw.map(i => mk(i))) : h("p", { class: "meta", text: items.length ? "No plant stories for this filter yet." : (LIVE ? "Tap Refresh to pull the latest plant news. Open any profile and use “Check latest details & news” for a live look at one plant." : "Live plant news and the per-plant live check are part of the Claude version.") })));
+    if (!pl.length && !nw.length) { main.innerHTML = ""; main.append(emptyBox("Nothing matches", "Try a shorter search, or search any plant name to check reliable sources online.")); }
+    return;
+  }
+  const pool = (cat === "saved" || (cat === "all" && query)) ? items.concat(libItems) : items;
+  let list = pool.filter(matches);
+  if (cat === "saved") list = list.filter(i => i.saved);
+  else if (cat === "video") list = list.filter(i => i.kind === "video");
+  else if (cat !== "all") list = list.filter(i => i.cat === cat || i.topic === cat || (cat === "papers" && i.kind === "paper"));
+
+  if (!items.length && (LIVE || (cat === "all" && !query))) {
+    main.append(h("div", { class: "empty" }, h("h2", { text: LIVE ? "Nothing here yet" : "Start with the Library" }), h("p", { text: LIVE ? "Refresh pulls fresh articles, papers and videos from about 20 sources. The first time, Claude will ask you to allow Firecrawl and summaries." : "The live news feed, papers and videos run in the Claude version. Here you can read the core lessons, browse study sites and open plant profiles." }), LIVE ? h("button", { class: "primary", type: "button", onclick: refresh, text: "Refresh now" }) : h("button", { class: "primary", type: "button", onclick: () => { cat = "library"; render(); }, text: "Open the Library" })));
+    main.append(section("While you wait: start learning", "lessons that open right here", h("div", { class: "grid" }, libItems.filter(i => i.kind === "primer").slice(0, 3).map(i => mk(i)))));
+    return;
+  }
+  if (!list.length) { main.append(emptyBox(cat === "saved" ? "No saved items yet" : "Nothing matches", cat === "saved" ? "Tap ☆ on any card to keep it here." : (!items.length && !LIVE ? "Live items load in the Claude version. Try Library or Plants · GCC & India here." : "Try a different topic or a shorter search."))); return; }
+
+  if (cat === "all" && !query) {
+    const arts = list.filter(i => i.kind !== "video"), vids = list.filter(i => i.kind === "video");
+    const feat = arts.find(i => i.explain) || arts[0];
+    if (feat) main.append(section("Today's read", "", mk(feat, true)));
+    if (vids.length) main.append(section("Watch", "learn it visually", h("div", { class: "rail" }, vids.slice(0, 10).map(v => mk(v)))));
+    const rest = arts.filter(i => i !== feat);
+    if (rest.length) main.append(section("Latest", rest.length + " items", h("div", { class: "grid" }, rest.map(i => mk(i)))));
+  } else {
+    main.append(section((CAT[cat] || {}).label || "Results", list.length + " item" + (list.length > 1 ? "s" : ""), h("div", { class: "grid" }, list.map(i => mk(i)))));
+  }
+}
+
+/* ---------- UI: sheet (Go deeper) ---------- */
+function openSheet(item, deepen) {
+  sheetItem = item; $("sheet").hidden = false; document.body.classList.add("lock"); renderSheet();
+  if (deepen) ensureDeep(item).then(() => ensureDive(item)); else ensureExplain(item);
+  const b = $("panel").querySelector(".close"); if (b) b.focus();
+}
+function closeSheet() { sheetItem = null; $("sheet").hidden = true; document.body.classList.remove("lock"); }
+function mdLite(text, minPara, cls) {
+  const box = h("div", { class: cls || "reader" });
+  const clean = String(text || "").replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\*\*|__|`/g, "");
+  let n = 0;
+  for (const raw of clean.split(/\n{2,}/)) {
+    const t = raw.trim(); if (!t) continue;
+    if (/^#{1,6}\s*(references|bibliography|acknowledg)/i.test(t)) break;
+    if (n++ > 160) break;
+    const lines = t.split("\n").map(x => x.trim()).filter(Boolean);
+    if (lines.length === 1 && /^#{1,6}\s/.test(t)) { box.append(h("h5", { text: t.replace(/^#{1,6}\s*/, "") })); continue; }
+    if (lines.length && lines.every(l => /^([-*•]|\d+[.)])\s+/.test(l))) { box.append(h("ul", {}, lines.map(l => h("li", { text: l.replace(/^([-*•]|\d+[.)])\s+/, "") })))); continue; }
+    const para = lines.join(" ");
+    if (para.length >= (minPara || 0)) box.append(h("p", { text: para }));
+  }
+  return box;
+}
+function snip(x, n) { return String(x || "").replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/^#+\s*/gm, "").replace(/[*_`>]/g, "").replace(/\s+/g, " ").trim().slice(0, n); }
+
+async function readFull(item) {
+  if (item._full || item._reading || !mcp) return;
+  item._reading = true; item._err = ""; renderSheet();
+  try {
+    const r = await call("firecrawl_scrape", { url: item.url, objective: "Read the full page so it can be shown inside a learning app", formats: ["markdown"], onlyMainContent: true, maxAge: 86400000 });
+    const p = r.payload || {}, md = p.markdown || "";
+    let host = ""; try { host = new URL((p.metadata && p.metadata.url) || item.url).hostname; } catch (e) { /* ignore */ }
+    if (/(^|\.)google\.com$/.test(host)) throw new Error("This link is a news redirect, so the full text can't be opened here.");
+    if (md.length < 400) throw new Error("The page didn't return readable text. It may be paywalled or blocked.");
+    item._full = md.slice(0, 40000);
+    if (!item._text) item._text = { text: md.slice(0, 9000), limited: false };
+  } catch (e) { item._err = errText(e); }
+  finally { item._reading = false; renderSheet(); }
+}
+async function ensureMore(item) {
+  if (item.more || item._moreBusy || !sample) return;
+  item._moreBusy = true; item._err = ""; renderSheet();
+  try {
+    let ctx = "", limited = false;
+    if (item.url && item.kind !== "primer" && item.kind !== "brief") { try { const t = await fetchText(item); ctx = t.text.slice(0, 7000); limited = t.limited; } catch (e) { /* write from the summary */ } }
+    if (!ctx) ctx = (item._text && item._text.text.slice(0, 7000)) || JSON.stringify(item.deep || {});
+    const prompt = `${WHO}
+Return ONLY a JSON object: {"sections": [{"h": string, "p": string}]}.
+Write exactly 4 sections that take the reader further into this topic, with these headings: "How it works" (the mechanism, step by step), "Worked example" (a small realistic scenario with numbers, clearly an illustration), "Common mistakes and warning signs", "Applying it on an MBR plant". Each "p" is 60 to 100 words.
+Facts about this specific item must come from the text; standard engineering knowledge is allowed, and use "typically" for ranges. ${limited ? "The text is only snippets, so keep the item-specific claims modest." : ""}
+Title: ${item.title}
+Summary: ${item.explain || ""}
+Text:
+${ctx}`;
+    const o = await ask(prompt);
+    item.more = [].concat(o.sections || []).map(x => ({ h: String(x.h || ""), p: String(x.p || "") })).filter(x => x.p);
+    if (!item.more.length) { item.more = null; throw new Error("Empty answer"); }
+  } catch (e) { item._err = errText(e); }
+  finally { item._moreBusy = false; save(); renderSheet(); }
+}
+async function plantLookup(item) {
+  if (item._looking || !mcp || !sample) return;
+  item._looking = true; item._err = ""; renderSheet();
+  try {
+    const found = [];
+    const add = (r) => ((r && r.payload && r.payload.data && r.payload.data.web) || []).forEach(w => { if (/^https:\/\//.test(w.url || "") && !/(instagram|facebook|linkedin|scribd|tiktok)\./.test(w.url) && !found.some(f => f.url === w.url)) found.push(w); });
+    add(await call("firecrawl_search", { query: item.title + " " + item.tag + " technology capacity operator", objective: "Find reliable details on this sewage treatment plant: process technology, capacity and who operates it", limit: 6 }));
+    try { add(await call("firecrawl_search", { query: item.title + " " + item.tag + " latest news 2026", objective: "Find recent news about this sewage treatment plant", limit: 6 })); } catch (e) { /* keep first results */ }
+    if (!found.length) throw new Error("No sources found for this plant.");
+    const top = found.slice(0, 4);
+    const texts = await Promise.all(top.map(async (w, i) => {
+      if (i > 2) return snip(w.description, 900);
+      try { const r = await call("firecrawl_scrape", { url: w.url, objective: "Read this page for details on a sewage treatment plant", formats: ["markdown"], onlyMainContent: true, maxAge: 86400000 }); const md = (r.payload && r.payload.markdown) || ""; return md.length > 500 ? snip(md, 3000) : snip(w.description, 900); }
+      catch (e) { return snip(w.description, 900); }
+    }));
+    const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
+    const src = top.map((w, i) => `[${i + 1}] ${snip(stripHtml(w.title), 140)} (${hostOf(w.url)})\n${texts[i]}`).join("\n\n");
+    const prompt = `${WHO}
+They are reading a profile of this plant: "${item.title}" (${item.tag}). Already known: ${item._snip}
+Using ONLY the numbered excerpts below, return ONLY a JSON object: {"technology": string, "capacity": string, "operator": string, "status": string, "news": [{"h": string, "s": string, "when": string, "src": number}], "caution": string}.
+"technology": the treatment process train (for example MBR, activated sludge, SBR, tertiary filtration, UV) if the excerpts state it, else "Not stated in the sources".
+"capacity": design or current capacity with units and any expansion, else "Not stated in the sources".
+"operator": the owner, operator or contractor named, else "Not stated in the sources".
+"status": one or two sentences on current status or recent developments.
+"news": up to 5 recent items or developments from the excerpts, each with a short headline "h", a 1 to 2 sentence summary "s", a date or year in "when" if given (else ""), and the source number "src". Include only what the excerpts say.
+"caution": one sentence on conflicts between sources or gaps.
+Do not invent figures, names or dates. If two sources disagree, say so.
+Sources:
+${src}`;
+    const o = await ask(prompt, "default");
+    item.live = { at: Date.now(), technology: String(o.technology || ""), capacity: String(o.capacity || ""), operator: String(o.operator || ""), status: String(o.status || ""), caution: String(o.caution || ""),
+      news: [].concat(o.news || []).slice(0, 5).map(n => ({ h: String(n.h || ""), s: String(n.s || ""), when: String(n.when || ""), src: Number(n.src) || 0 })).filter(n => n.h),
+      sources: top.map(w => ({ host: hostOf(w.url), title: snip(stripHtml(w.title), 120), url: w.url })) };
+    item._text = { text: src.slice(0, 9000), limited: false };
+  } catch (e) { item._err = errText(e); }
+  finally { item._looking = false; save(); renderSheet(); }
+}
+const DIVE_SECTIONS = ["The chemistry / biology underneath", "The kinetics and mass balance", "The mechanics: what physically happens", "Design and calculation, worked through", "What moves it: operating levers, cause to effect", "Failure modes and misconceptions"];
+async function ensureDive(item) {
+  if (item.dive || item._diveBusy || !sample) return;
+  item._diveBusy = true; item._err = ""; renderSheet();
+  try {
+    let ctx = "";
+    if (item.url && item.kind !== "primer" && item.kind !== "brief") { try { const t = await fetchText(item); ctx = t.text.slice(0, 6000); } catch (e) { /* write from the summary */ } }
+    if (!ctx) ctx = (item._text && item._text.text.slice(0, 6000)) || item._snip || "";
+    const d = item.deep ? JSON.stringify(item.deep) : "";
+    const prompt = `${WHO}
+They tapped "Go deeper" on the item below and want real understanding of the science and engineering behind it, at the level of a good environmental engineering textbook, not a recap of the summary and not generic advice.
+Return ONLY a JSON object: {"sections": [{"h": string, "p": string}]}.
+Write exactly 6 sections, in this order, with these exact headings:
+1. "${DIVE_SECTIONS[0]}": the actual reactions, organisms, species or equilibria. Write reactions with stoichiometry and the electron or mass accounting, and say why the reaction goes the way it does (thermodynamics, pH, redox, alkalinity, ionic strength, whichever applies).
+2. "${DIVE_SECTIONS[1]}": the rate laws and mass balances that govern it (Monod, Arrhenius theta factors, first-order, SRT/HRT relations, Darcy or resistance-in-series for membranes, whichever apply), with each symbol defined and typical parameter values with units.
+3. "${DIVE_SECTIONS[2]}": the physical mechanism: transport, mixing, mass transfer, particle or floc behaviour, shear, concentration polarisation, gas transfer, whichever apply, explained step by step.
+4. "${DIVE_SECTIONS[3]}": one realistic calculation with numbers and units, every step shown, ending with an interpretation in plain words. Label it clearly as an illustration with assumed values.
+5. "${DIVE_SECTIONS[4]}": 4 to 6 lines in the form "change X, then Y happens, because Z", tied to what an operator can actually adjust.
+6. "${DIVE_SECTIONS[5]}": how it breaks, the early signals in plant data, and 2 or 3 things people commonly believe that are wrong or only partly right.
+Each "p" is 130 to 220 words. Put each equation or reaction on its own line (use plain text such as NH4+ + 1.5 O2 -> NO2- + 2 H+ + H2O, with subscripts written plainly, and "x" or "*" for multiplication). Separate paragraphs with a blank line.
+Rules: stay accurate and specific to this topic. Use "typically" and a range for any parameter that varies by plant or temperature, never invent a figure from this item's text, and if you are unsure of a value say so instead of guessing. Standard textbook knowledge is expected here.
+${item.kind === "plant" ? "This item is a treatment plant. Explain the process train and the chemistry and mechanics of each unit process it uses; where the technology is not confirmed, say so and cover the standard design for plants of this type and capacity.\n" : ""}Title: ${item.title}
+Summary: ${item.explain || ""}
+Earlier key points: ${d}
+Text:
+${ctx}`;
+    const o = await ask(prompt, "default");
+    item.dive = [].concat(o.sections || []).map(x => ({ h: String(x.h || ""), p: String(x.p || "") })).filter(x => x.p);
+    if (!item.dive.length) { item.dive = null; throw new Error("Empty answer"); }
+  } catch (e) { item._err = errText(e); }
+  finally { item._diveBusy = false; save(); renderSheet(); }
+}
+function diveBody(text, c) {
+  const wrap = h("div", { class: "blk-body", style: "display:grid;gap:8px" });
+  for (const raw of String(text).split(/\n{2,}/)) {
+    const lines = raw.split("\n").map(x => x.trim()).filter(Boolean), prose = [], eq = [];
+    const flush = () => { if (prose.length) { wrap.append(h("p", { text: prose.join(" ") })); prose.length = 0; } if (eq.length) { wrap.append(h("pre", { class: "eq", style: `--c:${c}`, text: eq.join("\n") })); eq.length = 0; } };
+    let mode = "";
+    for (const l of lines) {
+      const isEq = l.length < 140 && (/(->|→|<->|⇌)/.test(l) || /[A-Za-z0-9)\]]\s*=\s*[A-Za-z0-9(\-]/.test(l)) && !/[.!?]\s+[A-Z]/.test(l);
+      const m = isEq ? "eq" : "p";
+      if (mode && m !== mode) flush();
+      mode = m; (isEq ? eq : prose).push(l);
+    }
+    flush();
+  }
+  return wrap;
+}
+const ASK_SUGGEST = ["Explain this more simply", "Give me a worked example", "Why does this matter for an MBR plant?", "What can go wrong?"];
+function chatContext(item) {
+  const d = item.deep || {};
+  return `Item: ${item.title}\nSummary: ${item.explain || ""}\nKey points: ${(d.points || []).join(" | ")}\nPlant notes: ${d.plant || ""}\nKnown facts: ${item.facts ? JSON.stringify(item.facts) : ""}
+Live check: ${item.live ? JSON.stringify({ technology: item.live.technology, capacity: item.live.capacity, operator: item.live.operator, status: item.live.status }) : ""}
+Text excerpt: ${item._text ? item._text.text.slice(0, 6000) : (item._snip || "(not loaded)")}`;
+}
+async function askItem(item, text) {
+  text = (text || "").trim();
+  if (!sample || !text || item._chatBusy) return;
+  item._chat = item._chat || []; item._chat.push({ role: "user", content: text });
+  item._chatBusy = true; item._err = ""; askDraft = ""; renderSheet();
+  try {
+    if (item.url && !item._text && item.kind !== "primer" && item.kind !== "brief") { try { await fetchText(item); } catch (e) { /* answer without the text */ } }
+    const sys = `${WHO}\nYou are helping them understand one item they are reading. Use the item text first. You may add standard engineering knowledge, but say when you go beyond the text. If you are unsure, say so. Answer in plain language in under 180 words unless asked for more, with no preamble.\n\n${chatContext(item)}`;
+    let msgs = item._chat.slice(-8); if (msgs[0].role !== "user") msgs = msgs.slice(1);
+    msgs = msgs.map((m, i) => i === 0 ? { role: "user", content: sys + "\n\nQuestion: " + m.content } : m);
+    const r = await sample(msgs, { cache: false });
+    item._chat.push({ role: "assistant", content: String((r && r.text) || "").trim() || "I couldn't produce an answer. Try rephrasing." });
+  } catch (e) { item._chat.pop(); item._err = errText(e); askDraft = text; }
+  finally { item._chatBusy = false; renderSheet(); }
+}
+
+/* ---------- online search of reliable sources ---------- */
+async function webSearch(q, force) {
+  const key = q.toLowerCase().trim();
+  if (!mcp || key.length < 3) return;
+  const cur = web[key];
+  if (cur && (cur.state === "loading" || (cur.state === "done" && !force))) return;
+  const W = web[key] = { state: "loading", items: [], brief: null, err: "" };
+  render();
+  try {
+    const topicQ = /wastewater|sewage|sludge|membrane|effluent|water|\bSTP\b|\bMBR\b/i.test(q) ? q : q + " wastewater treatment";
+    const found = [];
+    const add = (r) => ((r && r.payload && r.payload.data && r.payload.data.web) || []).forEach(w => { if (/^https:\/\//.test(w.url || "") && !found.some(f => f.url === w.url)) found.push(w); });
+    add(await call("firecrawl_search", { query: topicQ, objective: "Find reliable technical sources that explain this wastewater treatment topic to an operator and M.Tech student", includeDomains: TRUSTED, limit: 8 }));
+    if (found.length < 4) { try { add(await call("firecrawl_search", { query: topicQ, objective: "Find peer-reviewed research on this wastewater treatment topic", categories: ["research"], limit: 5 })); } catch (e) { /* keep what we have */ } }
+    W.items = found.slice(0, 8).map(w => {
+      let host = ""; try { host = new URL(w.url).hostname.replace(/^www\./, ""); } catch (e) { /* ignore */ }
+      return { id: "web-" + hash(w.url), kind: "web", title: snip(stripHtml(w.title), 170), url: w.url, source: host, tag: host, cat: "papers", desc: snip(w.description, 300), _snip: snip(w.description, 1600) };
+    });
+    W.state = "done";
+    if (W.items.length && sample) { W._briefing = true; render(); try { await makeBrief(q, W); } catch (e) { W.briefErr = errText(e); } W._briefing = false; }
+  } catch (e) { W.state = "error"; W.err = errText(e); }
+  save(); render();
+}
+async function makeBrief(q, W) {
+  const top = W.items.slice(0, 3);
+  const texts = await Promise.all(top.map(async it => {
+    try { const r = await call("firecrawl_scrape", { url: it.url, objective: "Read this source so its main points can be explained", formats: ["markdown"], onlyMainContent: true, maxAge: 86400000 }); const md = (r.payload && r.payload.markdown) || ""; return md.length > 500 ? snip(md, 3500) : it._snip; }
+    catch (e) { return it._snip; }
+  }));
+  const src = top.map((it, i) => `[${i + 1}] ${it.title} (${it.source})\n${texts[i]}`).join("\n\n");
+  const prompt = `${WHO}
+They searched for: "${q}". Using ONLY the numbered source excerpts below, return ONLY a JSON object: {"overview": string, "facts": string[], "caution": string}.
+"overview": 5 to 7 plain sentences that define the topic and explain how it works or why it matters in wastewater treatment.
+"facts": 4 to 6 specific facts from the excerpts, each ending with its source number in brackets such as [2].
+"caution": one sentence on what the excerpts do not cover or where values vary by plant.
+Do not invent numbers or claims that are not in the excerpts.
+Sources:
+${src}`;
+  const o = await ask(prompt);
+  const brief = { id: "brief-" + hash(q.toLowerCase()), kind: "brief", title: "Overview: " + q, source: "Reliable sources", tag: "Overview", cat: "papers", explain: String(o.overview || "").trim(), take: String(o.caution || "").trim(), sources: top.map((it, i) => `[${i + 1}] ${it.source}`), deep: { points: [].concat(o.facts || []).map(String), plant: "", study: [], check: "" } };
+  brief._text = { text: src, limited: false };
+  if (brief.explain) W.brief = brief;
+}
+function webPanel() {
+  const q = query;
+  if (!mcp || q.length < 3 || cat === "saved") return null;
+  const w = web[q.toLowerCase()], T = "From reliable sources online";
+  const mk = (i, f) => { const n = card(i, f); cardNodes.set(i.id, n); return n; };
+  const pending = (t) => h("div", { class: "psec" }, h("div", { class: "pending" }, h("span", { class: "spin" }), t), h("div", { class: "skel", style: "width:90%" }), h("div", { class: "skel", style: "width:75%" }));
+  if (!w) return section("Not finding it?", "", h("div", { class: "webcta" }, h("button", { class: "btn solid", type: "button", onclick: () => webSearch(q, true), text: "Search reliable sources online for “" + q + "”" }), h("p", { class: "meta", text: "Checks agencies, professional bodies, journals and universities, then explains what it finds here." })));
+  if (w.state === "loading") return section(T, "searching", pending("Searching trusted sources…"));
+  if (w.state === "error") return section(T, "", [h("p", { class: "err", text: w.err }), h("button", { class: "btn", type: "button", onclick: () => webSearch(q, true), text: "Try again" })]);
+  const kids = [];
+  if (w.brief) kids.push(mk(w.brief, true));
+  else if (w._briefing) kids.push(pending("Reading the best sources and writing an overview…"));
+  else if (w.briefErr) kids.push(h("p", { class: "err", text: w.briefErr }));
+  if (w.items.length) kids.push(h("div", { class: "grid" }, w.items.map(i => mk(i))));
+  else kids.push(emptyBox("Nothing reliable found", "Try different words or a more specific term."));
+  return section(T, w.items.length + " sources", kids);
+}
+
+function renderSheet() {
+  const it = sheetItem; if (!it) return;
+  const tp = topicOf(it), c = COL(tp)[0], p = $("panel"); p.replaceChildren();
+  const pad = h("div", { class: "pad", style: `--c:${c}` });
+  pad.append(h("div", {}, h("div", { class: "meta", text: [it.source, it.date ? rel(it.date) : ""].filter(Boolean).join(" · ") }), h("h2", { class: "t", text: it.title })));
+  const waiting = (txt) => h("div", { class: "psec" }, h("h4", { text: txt }), h("div", { class: "skel", style: "width:92%" }), h("div", { class: "skel", style: "width:80%" }), h("div", { class: "skel", style: "width:86%" }));
+  if (it.explain) pad.append(h("div", { class: "psec" }, h("h4", { text: "In short" }), h("p", { text: it.explain }), it.take ? h("p", { class: "take", text: it.take }) : null, it.limited ? h("span", { class: "limited", text: "Based on limited information, open the original to confirm." }) : null));
+  else if (it._busy) pad.append(waiting("In short"));
+  if (it.kind === "plant") {
+    pad.append(h("div", { class: "psec" }, h("h4", { text: "At a glance" }), h("dl", { class: "facts" }, Object.entries(it.facts).map(e => h("div", {}, h("dt", { text: e[0] }), h("dd", { text: e[1] }))))));
+    if (mcp && sample) pad.append(h("button", { class: "btn solid", type: "button", style: "justify-self:start", disabled: it._looking ? true : null, onclick: () => plantLookup(it), text: it._looking ? "Checking sources…" : (it.live ? "Check again" : "Check latest details & news") }));
+    if (it._looking) pad.append(waiting("Searching and reading public sources"));
+    if (it.live) {
+      const L = it.live;
+      pad.append(h("div", { class: "psec" }, h("h4", { text: "Live check · " + rel(L.at) }),
+        h("dl", { class: "facts" }, [["Technology", L.technology], ["Capacity", L.capacity], ["Owner / operator", L.operator]].filter(e => e[1]).map(e => h("div", {}, h("dt", { text: e[0] }), h("dd", { text: e[1] })))),
+        L.status ? h("p", { text: L.status }) : null,
+        L.news.length ? h("div", {}, h("h5", { class: "sh", text: "Recent developments" }), L.news.map(n => h("div", { class: "news" }, h("b", { text: n.h }), h("p", { text: n.s }), h("span", { class: "meta", text: [n.when, L.sources[n.src - 1] ? L.sources[n.src - 1].host : ""].filter(Boolean).join(" · ") })))) : null,
+        L.caution ? h("p", { class: "take", text: L.caution }) : null,
+        h("p", { class: "meta", text: "Sources read (links are optional):" }),
+        h("div", { class: "chipline" }, L.sources.map((x, i) => h("a", { class: "pill", href: safe(x.url), target: "_blank", rel: "noopener noreferrer", text: "[" + (i + 1) + "] " + x.host + " ↗" })))));
+    }
+  }
+  if (it.deep) {
+    const d = it.deep;
+    if (d.points.length) pad.append(h("div", { class: "psec" }, h("h4", { text: "Key points" }), h("ul", {}, d.points.map(x => h("li", { text: x })))));
+    if (d.plant) pad.append(h("div", { class: "psec" }, h("h4", { text: "For your plant" }), h("p", { text: d.plant })));
+    if (d.study.length) pad.append(h("div", { class: "psec" }, h("h4", { text: "Read next" }), h("div", { class: "chipline" }, d.study.map(x => h("span", { class: "pill", text: x })))));
+    if (d.check) pad.append(h("div", { class: "psec" }, h("h4", { text: "Check yourself" }), h("p", { text: d.check })));
+  } else if (it._busy === "deep") pad.append(waiting("Going deeper"));
+  else if (!it._busy && sample && it.kind !== "plant") pad.append(h("button", { class: "btn solid", type: "button", style: "justify-self:start", onclick: () => ensureDeep(it), text: it._err ? "Try again" : (it.kind === "resource" ? "Show what's inside" : "Break it down") }));
+  if (it._diveBusy) pad.append(h("div", { class: "psec" }, h("h4", { text: "Deep dive · chemistry & mechanics" }), h("div", { class: "pending" }, h("span", { class: "spin" }), "Working through the chemistry, kinetics and a worked calculation. This takes a little longer…"), h("div", { class: "skel", style: "width:92%" }), h("div", { class: "skel", style: "width:78%" }), h("div", { class: "skel", style: "width:86%" })));
+  if (it.dive) pad.append(h("div", { class: "psec dive" }, h("h4", { text: "Deep dive · chemistry & mechanics" }), it.dive.map(x => h("div", { class: "blk" }, h("h5", { text: x.h }), diveBody(x.p, c))), h("p", { class: "meta", text: "Written from standard textbook knowledge plus this item. Parameter values are typical ranges and any calculation is an illustration, so verify against your plant's data and references." })));
+  if (it.kind === "primer") pad.append(h("p", { class: "meta", text: "General engineering knowledge with typical ranges. Plants differ, so check your O&M manuals and local standards." }));
+  if (it.kind === "brief") pad.append(h("div", { class: "chipline" }, (it.sources || []).map(x => h("span", { class: "pill", text: x }))), h("p", { class: "meta", text: "Written from the excerpts of the sources above. Check the originals before relying on any number." }));
+
+  const canRead = !!(mcp && it.url && it.kind !== "primer" && it.kind !== "brief");
+  if ((canRead && !it._full) || (sample && (!it.more || !it.dive)) || it._full) {
+    pad.append(h("div", { class: "psec" }, h("h4", { text: "Go further" }), h("div", { class: "chipline" },
+      sample && !it.dive ? h("button", { class: "btn solid", type: "button", disabled: it._diveBusy ? true : null, onclick: () => ensureDive(it), text: it._diveBusy ? "Working…" : (it._err && !it.dive ? "Retry deep dive" : "Deep dive: chemistry & mechanics") }) : null,
+      sample && !it.more ? h("button", { class: "btn", type: "button", disabled: it._moreBusy ? true : null, onclick: () => ensureMore(it), text: it._moreBusy ? "Writing…" : "More detail" }) : null,
+      canRead && !it._full ? h("button", { class: "btn", type: "button", disabled: it._reading ? true : null, onclick: () => readFull(it), text: it._reading ? "Opening…" : "Read the full text" }) : null,
+      it._full ? h("button", { class: "btn", type: "button", onclick: () => { it._full = null; renderSheet(); }, text: "Hide full text" }) : null)));
+  }
+  if (it._moreBusy) pad.append(waiting("More detail"));
+  if (it.more) pad.append(h("div", { class: "psec" }, h("h4", { text: "More detail" }), it.more.map(x => h("div", {}, h("h5", { class: "sh", text: x.h }), h("p", { text: x.p })))));
+  if (it._reading) pad.append(waiting("Opening the full text"));
+  if (it._full) pad.append(h("div", { class: "psec" }, h("h4", { text: "Full text" }), mdLite(it._full, 40)));
+
+  if (sample) {
+    const input = h("input", { type: "text", class: "askin", placeholder: "Ask anything about this…", "aria-label": "Ask a question", value: askDraft, autocomplete: "off",
+      oninput: (e) => { askDraft = e.target.value; }, onfocus: () => { askFocus = true; }, onblur: () => { askFocus = false; },
+      onkeydown: (e) => { if (e.key === "Enter") askItem(it, input.value); } });
+    const msgs = (it._chat || []).map(m => h("div", { class: "msg " + m.role }, m.role === "assistant" ? mdLite(m.content, 0, "rd") : h("p", { text: m.content })));
+    if (it._chatBusy) msgs.push(h("div", { class: "msg assistant" }, h("div", { class: "pending" }, h("span", { class: "spin" }), "Thinking…")));
+    pad.append(h("div", { class: "psec" }, h("h4", { text: "Ask a question" }),
+      !(it._chat && it._chat.length) ? h("div", { class: "chipline" }, ASK_SUGGEST.map(x => h("button", { class: "pill btnpill", type: "button", onclick: () => askItem(it, x), text: x }))) : null,
+      msgs.length ? h("div", { class: "chat" }, msgs) : null,
+      h("div", { class: "askrow" }, input, h("button", { class: "btn solid", type: "button", disabled: it._chatBusy ? true : null, onclick: () => askItem(it, input.value), text: "Ask" }))));
+  }
+  if (it._err) pad.append(h("p", { class: "err", text: it._err }));
+  const isSoft = it.kind === "resource" || it.kind === "web";
+  const open = (it.kind === "primer" || it.kind === "brief" || it.kind === "plant") ? null : h("a", { class: isSoft ? "btn" : "btn solid", href: safe(it.url), target: "_blank", rel: "noopener noreferrer", text: it.kind === "video" ? "Watch on YouTube ↗" : (it.kind === "resource" ? "Visit site ↗ (optional)" : (it.kind === "web" ? "Visit source ↗ (optional)" : "Open original ↗")) });
+  pad.append(h("div", { class: "actions" }, open,
+    h("button", { class: "btn star", type: "button", "aria-pressed": it.saved ? "true" : "false", onclick: () => { it.saved = !it.saved; save(); touch(it); }, text: it.saved ? "★ Saved" : "☆ Save" })));
+  p.append(h("button", { class: "close", type: "button", "aria-label": "Close", onclick: closeSheet, text: "×" }), h("div", { class: "art", style: `--c:${c}` }, art(tp, it.id, it.kind), h("span", { class: "tag", text: label(it) })), pad);
+  if (askFocus) { const i = p.querySelector(".askin"); if (i) i.focus(); }
+  const last = p.querySelector(".chat .msg:last-child");
+  if (last && it._seenChat !== (it._chat || []).length + (it._chatBusy ? 1 : 0)) { it._seenChat = (it._chat || []).length + (it._chatBusy ? 1 : 0); if (last.scrollIntoView) last.scrollIntoView({ block: "nearest" }); }
+}
+
+/* ---------- boot ---------- */
+$("refresh").addEventListener("click", refresh);
+let webTimer = null;
+function localCount() { return items.concat(libItems).filter(matches).length; }
+$("q").addEventListener("input", (e) => {
+  query = e.target.value.trim(); render(); clearTimeout(webTimer);
+  if (query.length >= 3 && mcp) webTimer = setTimeout(() => { if (cat !== "saved" && localCount() < 3) webSearch(query, false); }, 1200);
+});
+$("q").addEventListener("keydown", (e) => { if (e.key === "Enter" && query.length >= 3 && mcp) { clearTimeout(webTimer); webSearch(query, false); } });
+$("sheet").addEventListener("click", (e) => { if (e.target.id === "sheet") closeSheet(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && sheetItem) closeSheet(); });
+$("notice").hidden = LIVE;
+load(); buildLib(); loadWeb(); render();
+(async () => {
+  try { if (typeof claude !== "undefined" && claude.use) { mcp = await claude.use("mcp"); sample = await claude.use("sample"); } } catch (e) { /* run without live features */ }
+  if (!mcp) setStatus(LIVE ? "Showing saved items. Open inside Claude with Firecrawl on to refresh." : "", LIVE ? "warn" : "");
+  render();
+})();
+</script>
+</body>
+</html>
