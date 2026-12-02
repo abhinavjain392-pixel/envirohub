@@ -24,7 +24,7 @@
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --paper: #10171c; --panel: #172128; --ink: #e4ebef; --muted: #9babb5; --line: #2a3943;
     --accent: #6eb0da; --accent-ink: #0c1a24; --soft: #1d2a33;
     --ok: #6cc795; --warn: #e2b35d; --crit: #ee8486;
@@ -71,12 +71,92 @@ h1 svg { width: 34px; height: 34px; flex: none; }
 .search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--muted); }
 .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 2px 4px; scroll-snap-type: x proximity; }
 .chips::-webkit-scrollbar { display: none; }
+@media (min-width: 700px) { .chips { flex-wrap: wrap; overflow: visible; } }
+@media (max-width: 699px) { .chips { padding-right: 30px; -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent); mask-image: linear-gradient(90deg, #000 90%, transparent); } }
 .chip { flex: none; scroll-snap-align: start; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 7px 14px; font: 500 13.5px var(--font-body); color: var(--ink); display: inline-flex; gap: 8px; align-items: center; white-space: nowrap; }
 .chip i { width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--muted)); display: inline-block; }
 .chip[aria-pressed="true"] { background: var(--c, var(--accent)); border-color: var(--c, var(--accent)); color: #fff; }
 .chip[aria-pressed="true"] i { background: #fff; }
 
+/* personal tools */
+body { zoom: var(--zoom, 1); }
+.hero-actions { position: relative; }
+.actrow { display: flex; gap: 10px; align-items: center; justify-content: flex-end; }
+.prefbtn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; min-height: 46px; min-width: 46px; padding: 0 16px; font: 600 15px var(--font-body); box-shadow: var(--shadow); }
+.prefpanel { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; width: min(340px, 92vw); background: var(--panel); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 14px; display: grid; gap: 10px; }
+.prefpanel[hidden] { display: none; }
+.prefpanel h4 { margin: 4px 0 0; font: 600 12px var(--font-mono); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.prefpanel p { margin: 0; }
+.prefpanel textarea { width: 100%; min-height: 84px; font: 12px/1.4 var(--font-mono); background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+.segrow, .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.segrow button, .seg button { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 6px 13px; font: 500 13.5px var(--font-body); min-height: 34px; }
+.segrow button[aria-pressed="true"], .seg button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.triage { margin: 4px 0 18px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.triage .grow { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.triage .meta { margin: 0; }
+.card.is-read { opacity: .62; }
+.card.is-read:hover, .card.is-read:focus-within { opacity: 1; }
+.card.is-hidden { opacity: .45; outline: 2px dashed var(--line); }
+.btn.mini { padding: 7px 11px; }
+.btn.mini[aria-pressed="true"] { color: var(--ok); border-color: var(--ok); }
+.panelcard { margin: 6px 0; background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--c, var(--accent)); border-radius: 16px; padding: 16px 18px; display: grid; gap: 10px; box-shadow: var(--shadow); }
+.panelcard h3 { margin: 0; font: 600 19px/1.25 var(--font-display); }
+.panelcard .kick { font: 600 12px var(--font-mono); letter-spacing: .07em; text-transform: uppercase; color: var(--c, var(--accent)); margin: 0; }
+.panelcard p { margin: 0; }
+.panelcard .meta { margin: 0; }
+.panelcard .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.opts { display: grid; gap: 8px; }
+.opt { text-align: left; color: var(--ink); border: 1px solid var(--line); background: var(--paper); border-radius: 12px; padding: 10px 12px; display: grid; gap: 4px; }
+.opt:disabled { opacity: 1; cursor: default; }
+.opt:not(:disabled):hover { border-color: var(--c, var(--accent)); }
+.opt.best { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--panel)); }
+.opt.miss { border-color: var(--crit); }
+.opt .why { font-size: 14px; color: var(--muted); }
+/* look: study desk, with a plant mode and quick look-up tiles */
+:root { --paper: #f7f3ea; --panel: #ffffff; --ink: #1f2a2e; --muted: #5b6a6f; --line: #e3dccb; --accent: #0e6b73; --soft: #efe9da; --font-display: "Fraunces", Georgia, "Times New Roman", serif; --shadow: 0 1px 2px rgba(31,42,46,.06), 0 8px 24px -12px rgba(31,42,46,.16); }
+h1 { font-weight: 600; font-size: 50px; letter-spacing: 0; }
+.search input { min-height: 54px; border-radius: 16px; font-size: 16px; }
+.chip { min-height: 44px; font-size: 14.5px; }
+.btn { min-height: 40px; }
+.minis { display: inline-flex; gap: 6px; }
+.btn.mini { min-height: 36px; padding: 6px 10px; }
+.btn.star { min-height: 36px; }
+.streak { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); font: 600 14px var(--font-body); }
+.symwrap { display: grid; gap: 8px; margin: 14px 0 10px; }
+.symwrap .eyebrow { margin: 0; }
+.symcell { position: relative; display: grid; }
+.symcell .symtile { width: 100%; }
+.symx { position: absolute; top: 6px; right: 8px; min-height: 28px; min-width: 28px; border: 0; background: transparent; color: var(--muted); border-radius: 999px; font-size: 13px; }
+.symx:hover { background: var(--soft); color: var(--ink); }
+.symgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.symtile { text-align: left; min-height: 76px; padding: 12px 16px; border-radius: 16px; border: 1px solid var(--line); border-left: 6px solid var(--c, var(--accent)); background: var(--panel); color: var(--ink); display: grid; gap: 2px; align-content: center; }
+.symtile b { font: 600 17px var(--font-body); }
+.symtile span { font-size: 14px; color: var(--muted); }
+.symtile:hover { border-color: var(--c, var(--accent)); }
+@media (max-width: 640px) { .symgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } h1 { font-size: 40px; } }
+.about { display: grid; gap: 14px; border-top: 1px solid var(--line); padding-top: 22px; }
+.about h2 { margin: 0; font: 600 24px var(--font-display); }
+.about p { margin: 0; max-width: 70ch; }
+.about .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.about .three div { border: 1px solid var(--line); background: var(--panel); border-radius: 16px; padding: 14px 16px; }
+.about .three b { display: block; margin-bottom: 4px; font-weight: 600; }
+.about .three span { color: var(--muted); font-size: 14.5px; }
+.about a { color: var(--accent); font-weight: 600; }
+@media (max-width: 700px) { .about .three { grid-template-columns: 1fr; } }
+html[data-mode="plant"] body { font-size: 17px; }
+html[data-mode="plant"] .search input { font-size: 20px; min-height: 66px; border: 2px solid var(--accent); }
+html[data-mode="plant"] .chip, html[data-mode="plant"] .btn { min-height: 48px; font-size: 16px; }
+html[data-mode="plant"] .symtile { min-height: 100px; }
+html[data-mode="plant"] .symtile b { font-size: 21px; }
+html[data-mode="plant"] .symtile span { font-size: 15.5px; }
+.notebox { position: sticky; top: 0; z-index: 4; box-shadow: 0 8px 14px -10px rgba(0,0,0,.45); gap: 6px; }
+.notebox .notearea { min-height: 0; height: 58px; transition: height .15s; }
+.notebox .notearea:focus { height: 150px; }
+.notearea { width: 100%; min-height: 96px; font: 400 15px/1.5 var(--font-body); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; resize: vertical; }
+:root[data-theme="dark"] { --paper: #10171c; --panel: #172128; --ink: #e4ebef; --muted: #9babb5; --line: #2a3943; --accent: #6eb0da; --accent-ink: #0c1a24; --soft: #1d2a33; --ok: #6cc795; --warn: #e2b35d; --crit: #ee8486; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.6); color-scheme: dark; }
+
 /* section headings */
+.wrap > *, .sec > * { min-width: 0; }
 .sec { display: grid; gap: 14px; }
 .sec h2 { font: 600 20px/1.2 var(--font-display); margin: 0; display: flex; align-items: baseline; gap: 10px; }
 .sec h2 small { font: 400 12.5px var(--font-mono); color: var(--muted); }
@@ -89,6 +169,9 @@ h1 svg { width: 34px; height: 34px; flex: none; }
 .tag { position: absolute; left: 12px; top: 12px; background: rgba(255,255,255,.92); color: #18232b; font: 600 11px var(--font-mono); letter-spacing: .04em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; }
 .badge-new { position: absolute; right: 12px; top: 12px; background: #fff; color: #b0363a; font: 700 10.5px var(--font-mono); letter-spacing: .06em; padding: 4px 8px; border-radius: 999px; }
 .play { position: absolute; right: 14px; bottom: 12px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.95); display: grid; place-items: center; }
+.art img.vthumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.vstat { text-align: center; padding: 14px 0; }
+.rail .vstat { flex: 0 0 140px; align-self: center; padding: 0 12px; }
 .play::after { content: ""; border-left: 12px solid #18232b; border-top: 7px solid transparent; border-bottom: 7px solid transparent; margin-left: 3px; }
 .body { padding: 16px 18px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .meta { font: 400 12px var(--font-mono); color: var(--muted); }
@@ -226,6 +309,8 @@ const CATS = [
   { id: "region", label: "Qatar · GCC · India", c: ["#e0542c", "#a23417"], q: '(Qatar OR Ashghal OR GCC OR Saudi OR Dubai OR India) (sewage OR wastewater) treatment plant' },
   { id: "papers", label: "Research", c: ["#8453d0", "#56308f"] },
   { id: "video", label: "Videos", c: ["#dc2650", "#9a1236"] },
+  { id: "scen", label: "Scenarios", c: ["#c2477f", "#8a2c58"] },
+  { id: "notes", label: "Notes", c: ["#7b5cc4", "#4d3a8c"] },
   { id: "saved", label: "Saved", c: ["#a8701a", "#7a500f"] }
 ];
 const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
@@ -631,7 +716,7 @@ function topicOf(item) { return item.kind === "paper" ? "papers" : (item.topic |
 function card(item, isFeature) {
   const tp = topicOf(item), c1 = COL(tp)[0];
   const isNew = newSince && item.added && item.added > newSince;
-  const artBox = h("div", { class: "art" }, art(tp, item.id, item.kind), h("span", { class: "tag", text: label(item) }), isNew ? h("span", { class: "badge-new", text: "NEW" }) : null, item.kind === "video" ? h("span", { class: "play" }) : null);
+  const artBox = h("div", { class: "art" }, art(tp, item.id, item.kind), thumb(item), h("span", { class: "tag", text: label(item) }), isNew ? h("span", { class: "badge-new", text: "NEW" }) : null, item.kind === "video" ? h("span", { class: "play" }) : null);
   let mid;
   if (item.explain) mid = [h("p", { class: "expl", text: item.explain }), item.take ? h("p", { class: "take", text: item.take }) : null, item.limited ? h("span", { class: "limited", text: "Based on limited information" }) : null];
   else if (item._busy === "explain") mid = [h("div", { class: "pending" }, h("span", { class: "spin" }), "Writing the explanation…")];
@@ -644,10 +729,11 @@ function card(item, isFeature) {
   const acts = h("div", { class: "actions" },
     isLib ? h("button", { class: "btn solid", type: "button", onclick: () => openSheet(item, false), text: item.kind === "primer" ? "Open lesson →" : (item.kind === "brief" ? "Ask & explore →" : (item.kind === "plant" ? "Open profile →" : "Open here →")) })
       : (sample ? h("button", { class: "btn solid", type: "button", onclick: () => openSheet(item, true), text: "Go deeper →" }) : null),
-    (isLib || (item.kind === "web" && sample)) ? null : h("a", { class: "btn", href: safe(item.url), target: "_blank", rel: "noopener noreferrer", text: item.kind === "video" ? "Watch ↗" : "Open ↗" }),
-    h("button", { class: "btn star", type: "button", "aria-pressed": item.saved ? "true" : "false", "aria-label": item.saved ? "Remove from saved" : "Save", onclick: () => { item.saved = !item.saved; save(); touch(item); if (cat === "saved") render(); }, text: item.saved ? "★" : "☆" }));
+    (isLib || (item.kind === "web" && sample)) ? null : h("a", { class: "btn", href: safe(item.url), target: "_blank", rel: "noopener noreferrer", onclick: () => { markRead(item, true); setTimeout(() => touch(item), 60); }, text: item.kind === "video" ? "Watch ↗" : "Open ↗" }),
+    h("button", { class: "btn star", type: "button", "aria-pressed": item.saved ? "true" : "false", "aria-label": item.saved ? "Remove from saved" : "Save", onclick: () => { item.saved = !item.saved; save(); touch(item); if (cat === "saved") render(); }, text: item.saved ? "★" : "☆" }),
+    miniButtons(item));
   const when = item.date ? rel(item.date) : (item.kind === "video" ? "" : "");
-  const el = h("article", { class: "card" + (isFeature ? " feature" : ""), style: `--c:${c1}` }, artBox,
+  const el = h("article", { class: "card" + (isFeature ? " feature" : "") + (isRead(item) ? " is-read" : "") + (me.hidden[item.id] ? " is-hidden" : ""), style: `--c:${c1}` }, artBox,
     h("div", { class: "body" }, h("div", { class: "meta", text: [item.source, when].filter(Boolean).join(" · ") }), h("h3", { text: item.title }), mid, acts));
   return el;
 }
@@ -659,17 +745,442 @@ function tile(l) {
 function renderChips() {
   const nav = $("chips"); nav.replaceChildren();
   CATS.forEach(c => nav.append(h("button", { class: "chip", type: "button", style: c.c ? `--c:${c.c[0]}` : "", "aria-pressed": cat === c.id ? "true" : "false", onclick: () => { cat = c.id; render(); } }, c.c && c.id !== "all" ? h("i") : null, c.label)));
+  try { const on = nav.querySelector('[aria-pressed="true"]'); if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2); } catch (e) { /* ignore */ }
 }
 function matches(i) {
   if (!query) return true;
   const hay = [i.title, i.source, i.explain, i.take, i.desc, i.meta, label(i)].join(" ").toLowerCase();
   return query.toLowerCase().split(/\s+/).every(w => hay.includes(w));
 }
+/* ---------- personal state: this browser only ---------- */
+const MEKEY = "waterline.me.v1";
+let me = { read: {}, hidden: {}, notes: {}, scen: {}, last: null, seen: 0, prevSeen: 0, prefs: { fs: "m", theme: "auto" } };
+let prevVisit = 0, showHidden = false, readFilter = "all", noteFocus = false, scenCur = null;
+function saveMe() { try { localStorage.setItem(MEKEY, JSON.stringify(me)); } catch (e) { /* ignore */ } }
+function applyPrefs() {
+  const z = { s: 0.92, m: 1, l: 1.12, xl: 1.25 }[me.prefs.fs] || 1;
+  document.documentElement.style.setProperty("--zoom", String(z));
+  document.documentElement.setAttribute("data-mode", me.prefs.mode === "plant" ? "plant" : "study");
+  if (me.prefs.theme === "light" || me.prefs.theme === "dark") document.documentElement.setAttribute("data-theme", me.prefs.theme);
+  else document.documentElement.removeAttribute("data-theme");
+}
+function loadMe() {
+  try { const j = JSON.parse(localStorage.getItem(MEKEY) || "null"); if (j && typeof j === "object") me = Object.assign(me, j); } catch (e) { /* storage may be unavailable */ }
+  me.prefs = Object.assign({ fs: "m", theme: "auto", mode: "study" }, me.prefs || {});
+  const dk = (o) => new Date(Date.now() + o * 864e5).toLocaleDateString("en-CA"), sk = me.streak || { n: 0, last: "" };
+  if (sk.last !== dk(0)) { sk.n = sk.last === dk(-1) ? (sk.n || 0) + 1 : 1; sk.last = dk(0); }
+  me.streak = sk;
+  if (!me.sym || typeof me.sym !== "object") me.sym = { c: {}, x: [] };
+  if (!me.sym.c || typeof me.sym.c !== "object") me.sym.c = {};
+  if (!Array.isArray(me.sym.x)) me.sym.x = [];
+  ["read", "hidden", "notes", "scen"].forEach(k => { if (!me[k] || typeof me[k] !== "object") me[k] = {}; });
+  if (Date.now() - (me.seen || 0) > 30 * 60 * 1000) { me.prevSeen = me.seen || 0; me.seen = Date.now(); }
+  prevVisit = me.prevSeen || 0; saveMe(); applyPrefs();
+}
+const isRead = (i) => !!me.read[i.id];
+function markRead(i, on) { if (on) me.read[i.id] = Date.now(); else delete me.read[i.id]; saveMe(); }
+function visibleItem(i) {
+  if (me.hidden[i.id] && !showHidden) return false;
+  if (readFilter === "unread") return !me.read[i.id];
+  if (readFilter === "read") return !!me.read[i.id];
+  if (readFilter === "new") return !!(prevVisit && i.added && i.added > prevVisit && !me.read[i.id]);
+  return true;
+}
+function newCount() { return prevVisit ? items.filter(i => i.added && i.added > prevVisit && !me.read[i.id] && !me.hidden[i.id]).length : 0; }
+function findItem(id) { return items.concat(libItems).find(i => i.id === id) || null; }
+function noteOf(i) { const n = me.notes[i.id]; return n && n.t ? n : null; }
+function setNote(id, text) {
+  if (text.trim()) { const old = me.notes[id]; me.notes[id] = { t: text, at: Date.now(), rev: old ? old.rev || old.at || 0 : Date.now() }; } else delete me.notes[id];
+  saveMe();
+}
+
+/* triage bar: read state, new since last visit, hidden */
+function triageBar(list) {
+  const nHidden = Object.keys(me.hidden).length, nn = newCount();
+  const seg = [["all", "All"], ["new", "New" + (nn ? " (" + nn + ")" : "")], ["unread", "Unread"], ["read", "Read"]];
+  return h("div", { class: "triage" },
+    h("div", { class: "seg", role: "group", "aria-label": "Filter by read state" }, seg.map(s => h("button", { type: "button", "aria-pressed": readFilter === s[0] ? "true" : "false", onclick: () => { readFilter = s[0]; render(); }, text: s[1] }))),
+    h("div", { class: "grow" },
+      nn ? h("span", { class: "meta", text: nn + " new since your last visit" }) : null,
+      h("button", { class: "btn mini", type: "button", onclick: () => { list.forEach(i => { me.read[i.id] = Date.now(); }); saveMe(); render(); }, text: "Mark all read" }),
+      nHidden ? h("button", { class: "btn mini", type: "button", "aria-pressed": showHidden ? "true" : "false", onclick: () => { showHidden = !showHidden; render(); }, text: (showHidden ? "Hide" : "Show") + " hidden (" + nHidden + ")" }) : null));
+}
+function miniButtons(item) {
+  const r = isRead(item), hd = !!me.hidden[item.id];
+  return h("span", { class: "minis" },
+    h("button", { class: "btn mini", type: "button", "aria-pressed": r ? "true" : "false", "aria-label": r ? "Mark as unread" : "Mark as read", title: r ? "Mark as unread" : "Mark as read", onclick: () => { markRead(item, !r); if (readFilter !== "all") render(); else touch(item); }, text: "✓" }),
+    h("button", { class: "btn mini", type: "button", "aria-label": hd ? "Unhide" : "Hide this item", title: hd ? "Unhide" : "Hide this item", onclick: () => { if (hd) delete me.hidden[item.id]; else me.hidden[item.id] = Date.now(); saveMe(); render(); }, text: hd ? "↺" : "✕" }));
+}
+
+/* continue card and notes review */
+function continueCard() {
+  const l = me.last; if (!l) return null;
+  const it = findItem(l.id); if (!it || Date.now() - l.t > 30 * 864e5) return null;
+  const c = COL(topicOf(it))[0], lib = ["primer", "resource", "brief", "plant"].includes(it.kind);
+  return h("div", { class: "panelcard", style: `--c:${c}` },
+    h("p", { class: "kick", text: "Continue where you left off" }),
+    h("h3", { text: it.title }),
+    h("p", { class: "meta", text: [label(it), "opened " + rel(l.t)].filter(Boolean).join(" · ") }),
+    h("div", { class: "row" },
+      h("button", { class: "btn solid", type: "button", onclick: () => openSheet(it, !lib && !!sample), text: "Continue →" }),
+      h("button", { class: "btn", type: "button", onclick: () => { me.last = null; saveMe(); render(); }, text: "Dismiss" })));
+}
+function reviewCard() {
+  const due = items.concat(libItems).filter(i => noteOf(i) && Date.now() - (me.notes[i.id].rev || 0) > 3 * 864e5).sort((a, b) => (me.notes[a.id].rev || 0) - (me.notes[b.id].rev || 0))[0];
+  if (!due) return null;
+  const n = me.notes[due.id], c = COL(topicOf(due))[0];
+  return h("div", { class: "panelcard", style: `--c:${c}` },
+    h("p", { class: "kick", text: "Quick review · your own note" }),
+    h("h3", { text: due.title }),
+    h("p", { text: n.t.length > 240 ? n.t.slice(0, 240) + "…" : n.t, style: "white-space:pre-wrap" }),
+    h("p", { class: "meta", text: "Written " + rel(n.at) + ". Can you still explain it in your own words?" }),
+    h("div", { class: "row" },
+      h("button", { class: "btn solid", type: "button", onclick: () => { n.rev = Date.now(); saveMe(); render(); }, text: "Got it ✓" }),
+      h("button", { class: "btn", type: "button", onclick: () => { n.rev = Date.now() - 2 * 864e5; saveMe(); render(); }, text: "Ask me tomorrow" }),
+      h("button", { class: "btn", type: "button", onclick: () => openSheet(due, false), text: "Open item" })));
+}
+function noteBox(it) {
+  const n = noteOf(it);
+  const ta = h("textarea", { class: "notearea", placeholder: "Write what you want to remember. Only you can see this, and it stays in this browser.", "aria-label": "My notes", onfocus: () => { noteFocus = true; }, onblur: () => { noteFocus = false; }, oninput: (e) => { setNote(it.id, e.target.value); } });
+  ta.value = n ? n.t : "";
+  return h("div", { class: "psec notebox" }, h("h4", { text: "My notes" }), ta);
+}
+function renderNotesTab(main, list) {
+  main.append(h("p", { class: "meta", text: "Notes stay in this browser. Use Aa → Create backup to move them to another device." }));
+  const rv = reviewCard(); if (rv) main.append(rv);
+  if (!list.length) { main.append(emptyBox("No notes yet", "Open any item and write in “My notes”. Your notes collect here.")); return; }
+  main.append(section("My notes", list.length + (list.length > 1 ? " items" : " item"), h("div", { style: "display:grid;gap:16px" }, list.map(i => {
+    const n = me.notes[i.id], lib = ["primer", "resource", "brief", "plant"].includes(i.kind);
+    return h("div", { class: "panelcard", style: `--c:${COL(topicOf(i))[0]}` },
+      h("p", { class: "kick", text: label(i) }), h("h3", { text: i.title }),
+      h("p", { text: n.t, style: "white-space:pre-wrap" }),
+      h("div", { class: "row" },
+        h("button", { class: "btn solid", type: "button", onclick: () => openSheet(i, !lib && !!sample), text: "Open item" }),
+        h("button", { class: "btn", type: "button", onclick: () => { delete me.notes[i.id]; saveMe(); render(); }, text: "Delete note" })));
+  }))));
+}
+
+/* What would you do? plant scenarios */
+const SCENARIOS = [
+  { id: "tmp", topic: "mbr", title: "TMP is creeping up on one MBR train",
+    situation: "Over three days the transmembrane pressure (TMP) on one MBR train has crept up while flux and flow stay steady. Temperature-corrected permeability is falling. No alarm yet.",
+    best: 1, options: [
+      { t: "Push more flux onto the other trains so this one can rest until TMP drops.", why: "Resting rarely reverses fouling by itself, and the other trains foul faster at higher flux." },
+      { t: "Check what changed (influent, temperature, MLSS and viscosity, air scour, chemical dosing), then schedule a maintenance clean per the OEM procedure.", why: "Find the cause first and use the lightest clean that restores permeability." },
+      { t: "Start a strong recovery clean at maximum chemical strength right away.", why: "Aggressive cleaning without diagnosis shortens membrane life. Recovery cleans are for when maintenance cleans stop working." },
+      { t: "Wait for the TMP alarm and clean then.", why: "Waiting lets fouling harden, so the eventual clean is harder and less effective." }],
+    take: "Trend temperature-corrected permeability, look for the cause, and clean early and lightly." },
+  { id: "foam", topic: "bio", title: "Thick brown foam on the aeration tank",
+    situation: "Greasy brown foam is building on the aeration tank and spilling onto the walkway. MLSS is in its normal range.",
+    best: 2, options: [
+      { t: "Spray chlorine solution on the foam all day.", why: "It can knock the surface foam down but it harms the biomass and does nothing about the cause." },
+      { t: "Cut the aeration so there are fewer bubbles to carry foam.", why: "Low DO can favour filaments and will hurt treatment." },
+      { t: "Look at a sample under the microscope for foam-forming filaments, check sludge age and grease input, remove the foam physically and correct the cause.", why: "Different causes need different fixes, so identify first, then fix." },
+      { t: "Dose antifoam daily and move on.", why: "Antifoam is a stopgap. The cause stays and the foam returns." }],
+    take: "Treat foam as a symptom: identify the organism, then change the condition that favours it." },
+  { id: "svi", topic: "bio", title: "SVI has jumped and the blanket is rising",
+    situation: "Sludge volume index (SVI) went from about 120 to 220 mL/g in a week. The clarifier blanket is rising toward the weir.",
+    best: 0, options: [
+      { t: "Check DO, F/M, nutrients and pH, look for filaments under the microscope, and adjust RAS to hold the blanket down while you find the cause.", why: "Protect the effluent now and investigate in parallel. Make changes gradually." },
+      { t: "Stop wasting to build up more solids.", why: "More solids load the clarifiers further and push the blanket up faster." },
+      { t: "Dose polymer into the aeration tank right away.", why: "At best a short-term stopgap. It hides the cause." },
+      { t: "Ignore it. SVI swings daily anyway.", why: "A jump of about 100 mL/g in a week is a trend, not noise." }],
+    take: "A fast SVI trend is an early warning. Hold the blanket, then chase the cause." },
+  { id: "do", topic: "ops", title: "DO reads 0.2 mg/L with blowers at maximum",
+    situation: "The aeration DO probe has read 0.2 mg/L for hours while the blowers run flat out. Effluent ammonia looks fine.",
+    best: 3, options: [
+      { t: "Raise the DO setpoint and start another blower.", why: "If the probe is wrong you waste energy and over-aerate." },
+      { t: "Put the loop in manual at a fixed blower speed permanently.", why: "You lose control. Manual is fine briefly while you check, not as the fix." },
+      { t: "Ignore it because ammonia is fine.", why: "A flat, unrealistic reading often means probe fouling or failure, and it will mislead the control loop." },
+      { t: "Check it against a calibrated handheld meter at the same spot, then clean and calibrate the probe.", why: "Verify the instrument before changing the process." }],
+    take: "Trust, but verify the instrument before you move the process." },
+  { id: "press", topic: "sludge", title: "Filter press cake got wetter",
+    situation: "Filter press cake dryness fell from about 24% to 18% over two weeks. The polymer dose has not changed.",
+    best: 1, options: [
+      { t: "Raise the polymer dose by 30% on every batch.", why: "Overdosing can make sticky sludge that dewaters worse and costs more." },
+      { t: "Take a feed sample for a jar test, check feed solids, conditioning, cloth condition and cycle settings, then adjust.", why: "Test the conditioning and check the hardware before changing doses." },
+      { t: "Extend the press time and change nothing else.", why: "Longer cycles add little if conditioning or cloth blinding is the problem." },
+      { t: "Add lime to every batch.", why: "It changes cake mass and pH without addressing the cause." }],
+    take: "Wet cake has several possible causes. Jar test and inspect before you change doses." },
+  { id: "storm", topic: "ops", title: "Heavy rain forecast tonight",
+    situation: "Heavy rain is forecast and inlet flow is already above its normal evening peak. All MBR trains are online.",
+    best: 2, options: [
+      { t: "Run every train at the highest flux so nothing is stored or bypassed.", why: "Going past design peak flux risks rapid fouling and damage." },
+      { t: "Shut one train down to protect it.", why: "It cuts capacity just when you need it." },
+      { t: "Check storage and equalisation levels, standby capacity and chemical stocks, and agree the actions (storage, any permitted bypass) with your supervisor before the peak.", why: "Prepare early and know your limits and permit conditions." },
+      { t: "Wait and see how the flow develops.", why: "By the time the peak arrives your options are limited." }],
+    take: "Storm response is decided before the peak, within your design and permit limits." },
+  { id: "nh4", topic: "bio", title: "Ammonia doubled after a cold spell",
+    situation: "Effluent ammonia has doubled over three nights after a cold spell. Flow and DO setpoints are unchanged.",
+    best: 0, options: [
+      { t: "Check the DO profile, alkalinity and pH, sludge age (SRT) and any inhibiting discharge, then adjust SRT or aeration accordingly.", why: "Nitrifiers grow slowly and are sensitive. Look at all their conditions together." },
+      { t: "Waste more sludge to refresh the biomass.", why: "A shorter SRT can wash nitrifiers out and make it worse." },
+      { t: "Add more carbon source such as methanol.", why: "Carbon helps denitrification, not nitrification." },
+      { t: "Do nothing. It will fix itself when it warms up.", why: "Cold is one factor, but waiting risks a permit breach." }],
+    take: "Slow growers need stable conditions. Protect SRT, DO and alkalinity in cold weather." }
+];
+function scenCard(sc) {
+  const done = me.scen[sc.id], c = COL(sc.topic)[0];
+  const box = h("div", { class: "panelcard", style: `--c:${c}` },
+    h("p", { class: "kick", text: "What would you do? · " + ((CAT[sc.topic] || {}).label || "") }),
+    h("h3", { text: sc.title }), h("p", { text: sc.situation }));
+  const opts = h("div", { class: "opts", role: "group", "aria-label": "Choices" });
+  sc.options.forEach((o, i) => {
+    const picked = done && done.pick === i, best = i === sc.best;
+    opts.append(h("button", { class: "opt" + (done && best ? " best" : "") + (done && picked && !best ? " miss" : ""), type: "button", disabled: done ? true : null,
+      onclick: () => { me.scen[sc.id] = { pick: i, ok: i === sc.best, at: Date.now() }; saveMe(); render(); } },
+      h("span", {}, h("b", { text: "ABCD"[i] + ". " }), o.t),
+      done ? h("span", { class: "why", text: (best ? "Best choice. " : (picked ? "Your pick. " : "")) + o.why }) : null));
+  });
+  box.append(opts);
+  if (done) box.append(h("p", { class: "take", text: sc.take }),
+    h("div", { class: "row" }, h("button", { class: "btn", type: "button", onclick: () => { delete me.scen[sc.id]; saveMe(); render(); }, text: "Try again" })));
+  box.append(h("p", { class: "meta", text: "Practice for judgement, not a procedure. Follow your plant's SOP and OEM manuals." }));
+  return box;
+}
+function scenHome() {
+  const n = SCENARIOS.length;
+  if (!scenCur || !SCENARIOS.some(s => s.id === scenCur)) {
+    const day = Math.floor(Date.now() / 864e5); let pick = SCENARIOS[day % n];
+    for (let k = 0; k < n; k++) { const s = SCENARIOS[(day + k) % n]; if (!me.scen[s.id]) { pick = s; break; } }
+    scenCur = pick.id;
+  }
+  const sc = SCENARIOS.find(s => s.id === scenCur), tried = SCENARIOS.filter(s => me.scen[s.id]).length;
+  const card = scenCard(sc);
+  card.insertBefore(h("div", { class: "row" },
+    h("button", { class: "btn", type: "button", onclick: () => { const i = SCENARIOS.findIndex(s => s.id === scenCur); let j = (i + 1) % n; for (let k = 0; k < n; k++) { const t = (i + 1 + k) % n; if (!me.scen[SCENARIOS[t].id]) { j = t; break; } } scenCur = SCENARIOS[j].id; render(); }, text: "Another scenario →" }),
+    h("button", { class: "btn", type: "button", onclick: () => { cat = "scen"; render(); }, text: "All scenarios (" + tried + "/" + n + ")" })), card.lastChild);
+  return card;
+}
+
+/* comfort basics + backup */
+function exportMe() {
+  const savedLib = libItems.filter(i => i.saved).map(i => i.id);
+  const savedFeed = items.filter(i => i.saved).map(i => { const o = {}; ["id", "kind", "title", "url", "source", "cat", "topic", "date", "added", "explain", "take", "desc", "meta", "saved"].forEach(k => { if (i[k] != null) o[k] = i[k]; }); return o; });
+  return JSON.stringify({ app: "envirohub", v: 1, at: Date.now(), me, savedLib, savedFeed });
+}
+function importMe(text, msg) {
+  let j; try { j = JSON.parse(text); } catch (e) { msg.textContent = "That doesn't look like a backup."; return; }
+  if (!j || j.app !== "envirohub" || !j.me || typeof j.me !== "object") { msg.textContent = "That isn't an EnviroHub backup."; return; }
+  const m = j.me;
+  ["read", "hidden", "scen"].forEach(k => { if (m[k] && typeof m[k] === "object") Object.assign(me[k], m[k]); });
+  for (const id in (m.notes || {})) { const a = me.notes[id], b = m.notes[id]; if (b && typeof b.t === "string" && (!a || (b.at || 0) > (a.at || 0))) me.notes[id] = { t: b.t, at: b.at || Date.now(), rev: b.rev || b.at || Date.now() }; }
+  if (m.sym && typeof m.sym === "object") {
+    (Array.isArray(m.sym.x) ? m.sym.x : []).forEach(x => { if (x && typeof x.k === "string" && typeof x.q === "string" && typeof x.label === "string" && !me.sym.x.some(y => y.q === x.q)) me.sym.x.push({ k: x.k.slice(0, 20), label: x.label.slice(0, 32), q: x.q.slice(0, 60) }); });
+    me.sym.x = me.sym.x.slice(0, 12);
+    for (const k in (m.sym.c || {})) me.sym.c[k] = Math.max(me.sym.c[k] || 0, Number(m.sym.c[k]) || 0);
+  }
+  if (m.prefs && typeof m.prefs === "object") me.prefs = Object.assign(me.prefs, { fs: m.prefs.fs, theme: m.prefs.theme, mode: m.prefs.mode === "plant" ? "plant" : "study" });
+  (j.savedLib || []).forEach(id => { const it = libItems.find(x => x.id === id); if (it) it.saved = true; });
+  const have = new Map(items.map(i => [i.id, i]));
+  (j.savedFeed || []).forEach(o => {
+    if (!o || typeof o.id !== "string" || typeof o.title !== "string" || !/^https:\/\//.test(o.url || "")) return;
+    if (have.has(o.id)) { have.get(o.id).saved = true; return; }
+    const n = { id: o.id, kind: ["article", "paper", "video", "web"].includes(o.kind) ? o.kind : "article", title: o.title, url: o.url, source: String(o.source || ""), cat: CAT[o.cat] ? o.cat : "ops", topic: CAT[o.topic] ? o.topic : undefined, date: Number(o.date) || 0, added: Number(o.added) || 0, saved: true };
+    ["explain", "take", "desc", "meta"].forEach(k => { if (typeof o[k] === "string") n[k] = o[k]; });
+    items.push(n);
+  });
+  saveMe(); save(); applyPrefs(); render(); msg.textContent = "Restored.";
+}
+const SYMS = [["TMP rising", "MBR fouling and cleaning", "Membrane fouling and cleaning", "#128a96"], ["Foam on the tank", "Causes and first checks", "Bulking, foaming and other upsets", "#2f8a4d"], ["SVI jumping", "Lab numbers and what they mean", "Reading your lab numbers: MLSS, SV30, SVI, SRT", "#2f8a4d"],
+  ["DO reading odd", "Aeration basics", "Activated sludge in one page", "#b0761a"], ["Wet filter cake", "Thickening and dewatering", "Sludge thickening and dewatering", "#b0761a"], ["Ammonia high", "Nitrify, then denitrify", "Nitrogen removal: nitrify, then denitrify", "#c0484c"]];
+/* quick look-up: your most used symptoms, plus ones you searched for */
+let symAll = false, pendingSym = "";
+const SYMW = [["tmp", "fouling", "permeab", "membrane"], ["foam", "scum"], ["svi", "bulking", "settling", "sludge volume"], ["oxygen", "blower", "aeration"], ["filter press", "cake", "dewater"], ["ammonia", "nitrif", "nitrogen"]];
+const PROBLEM = /foam|smell|odou?r|rising|high|low|drop|spike|fail|trip|alarm|clog|block|fouling|scum|bulk|float|turbid|cloudy|colou?r|\bph\b|alkalin|storm|flood|peak|blower|pump|valve|probe|sensor|leak|vibrat|noise|overflow|carryover|solids|tss|\bcod\b|\bbod\b|phosph|nitrate|nitrite|dosing|polymer|ferric|lime|cake|sludge|membrane|aeration|clarifier|filter|scada|power|cleaning|backwash|inflow|effluent|influent|wet weather/i;
+function bumpSym(k) { me.sym.c[k] = (me.sym.c[k] || 0) + 1; saveMe(); }
+function symPool() {
+  const pool = SYMS.map((t, i) => ({ k: "d" + i, t: t[0], s: t[1], l: t[2], c: t[3], i, own: false }))
+    .concat(me.sym.x.map((x, i) => ({ k: x.k, t: x.label, s: "From your searches", q: x.q, c: "#7b5cc4", i: 100 + i, own: true })));
+  return pool.sort((a, b) => ((me.sym.c[b.k] || 0) - (me.sym.c[a.k] || 0)) || (a.i - b.i));
+}
+function noteSearch(text) {
+  const q = String(text || "").trim(); if (q.length < 3 || q.length > 60) return;
+  const lo = q.toLowerCase();
+  const di = SYMW.findIndex(w => w.some(x => lo.includes(x)));
+  if (di >= 0) { bumpSym("d" + di); return; }
+  const mine = me.sym.x.find(x => lo.includes(x.q.toLowerCase()) || x.q.toLowerCase().includes(lo));
+  if (mine) { bumpSym(mine.k); return; }
+  if (sample && mcp) { pendingSym = lo; const W0 = web[lo]; if (W0 && W0.state === "done") classifySearch(q, W0).catch(() => {}); return; }
+  if (!PROBLEM.test(lo)) return;
+  const label = q.charAt(0).toUpperCase() + q.slice(1), l2 = label.length > 30 ? label.slice(0, 29) + "…" : label, k = "u" + Date.now().toString(36);
+  me.sym.x.unshift({ k, label: l2, q }); me.sym.x = me.sym.x.slice(0, 12); me.sym.c[k] = 1; saveMe();
+  const st = $("status"); if (st) { st.textContent = "Added “" + l2 + "” to your quick look-up"; setTimeout(() => { if (st.textContent.startsWith("Added")) st.textContent = ""; }, 5000); }
+}
+async function classifySearch(q, W) {
+  const key = q.toLowerCase().trim();
+  if (!sample || pendingSym !== key) return;
+  pendingSym = "";
+  const pool = symPool(), list = pool.map((t, i) => i + ". " + t.t + " - " + t.s).join("\n");
+  const found = W && W.brief && W.brief.explain ? W.brief.explain.slice(0, 500) : (W && W.items && W.items.length ? W.items.slice(0, 3).map(x => x.title).join("; ") : "");
+  const o = await ask(`${WHO}
+A reader searched this operations learning app for: "${q}".
+What the search found: ${found || "(nothing readable)"}
+Existing quick look-up tiles:
+${list}
+Return ONLY a JSON object: {"symptom": boolean, "same_as": number or null, "label": string}.
+"symptom": true only if the search is a plant problem, symptom or operating situation that an operator would look up again, such as foam, cloudy effluent or storm inflow. False for names, news, one-off facts and chit-chat.
+"same_as": the number of an existing tile that covers the same problem, otherwise null.
+"label": when symptom is true and same_as is null, a label of at most 4 words that names the problem, otherwise an empty string.`, "quick");
+  const idx = Number.isInteger(o.same_as) ? o.same_as : null;
+  if (idx !== null && pool[idx]) { bumpSym(pool[idx].k); return; }
+  if (o.symptom !== true) return;
+  let label = String(o.label || "").trim().replace(/\s+/g, " ").slice(0, 30);
+  label = label.charAt(0).toUpperCase() + label.slice(1);
+  if (label.length < 3 || me.sym.x.some(x => x.label.toLowerCase() === label.toLowerCase())) return;
+  me.sym.x.unshift({ k: "u" + Date.now().toString(36), label, q: q.slice(0, 60) }); me.sym.x = me.sym.x.slice(0, 12);
+  me.sym.c[me.sym.x[0].k] = 1; saveMe();
+  const st = $("status"); if (st) { st.textContent = "Added “" + label + "” to your quick look-up"; setTimeout(() => { if (st.textContent.startsWith("Added")) st.textContent = ""; }, 5000); }
+}
+function openSym(t) {
+  bumpSym(t.k);
+  if (t.l) { const it = libItems.find(x => x.title === t.l); if (it) { openSheet(it, false); return; } }
+  const q = $("q"); q.value = t.q || t.t; q.dispatchEvent(new Event("input", { bubbles: true }));
+}
+function symTiles() {
+  const pool = symPool(), shown = symAll ? pool : pool.slice(0, 6);
+  return h("div", { class: "symwrap" }, h("p", { class: "eyebrow", text: "Quick look-up · your most used" }),
+    h("div", { class: "symgrid" }, shown.map(t => h("div", { class: "symcell" },
+      h("button", { class: "symtile", type: "button", style: `--c:${t.c}`, onclick: () => openSym(t) }, h("b", { text: t.t }), h("span", { text: t.s })),
+      t.own ? h("button", { class: "symx", type: "button", "aria-label": "Remove " + t.t, title: "Remove", onclick: () => { me.sym.x = me.sym.x.filter(x => x.k !== t.k); delete me.sym.c[t.k]; saveMe(); render(); }, text: "✕" }) : null))),
+    pool.length > 6 ? h("button", { class: "btn mini", type: "button", style: "justify-self:start", onclick: () => { symAll = !symAll; render(); }, text: symAll ? "Show fewer" : "More symptoms (" + (pool.length - 6) + ")" }) : null);
+}
+function symTilesOld() {
+  return h("div", { class: "symwrap" }, h("p", { class: "eyebrow", text: "Quick look-up · tap a symptom" }),
+    h("div", { class: "symgrid" }, SYMS.map(t => h("button", { class: "symtile", type: "button", style: `--c:${t[3]}`, onclick: () => { const it = libItems.find(x => x.title === t[2]); if (it) openSheet(it, false); else { const q = $("q"); q.value = t[2]; q.dispatchEvent(new Event("input", { bubbles: true })); } } }, h("b", { text: t[0] }), h("span", { text: t[1] })))));
+}
+function aboutCard() {
+  const f = [["A new topic each day", "Short plain-language explanations, with a deeper dive when you want one."], ["What would you do?", "Plant scenarios that train judgement, each with a reason for every choice."], ["Yours to keep", "Save items, write notes and take a backup. Everything stays in your browser."]];
+  return h("section", { class: "about" }, h("h2", { text: "About EnviroHub" }),
+    h("p", { text: "A free learning feed for operators and students: daily reading, plant scenarios and video lessons on membranes, biology and sludge. An idea by Abhinav Jain, wastewater operations, Qatar." }),
+    h("div", { class: "three" }, f.map(x => h("div", {}, h("b", { text: x[0] }), h("span", { text: x[1] })))),
+    h("p", { class: "meta" }, "Practice only, not a procedure: follow your plant's SOP and OEM manuals. ", h("a", { href: "https://github.com/abhinavjain392-pixel/envirohub", target: "_blank", rel: "noopener noreferrer", text: "Standalone copy on GitHub ↗" })));
+}
+function streakChip() { const n = me.streak && me.streak.n || 0; return n >= 2 ? h("span", { class: "streak", title: "Days in a row you opened EnviroHub", text: n + "-day streak" }) : null; }
+function buildPrefs() {
+  $("q").addEventListener("keydown", (e) => { if (e.key === "Enter") noteSearch($("q").value); });
+  try { const fl = document.createElement("link"); fl.rel = "stylesheet"; fl.href = "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap"; document.head.append(fl); } catch (e) { /* ignore */ }
+  const btn = h("button", { class: "prefbtn", type: "button", "aria-haspopup": "true", "aria-expanded": "false", "aria-label": "Text size, theme and backup", text: "Aa" });
+  const panel = h("div", { class: "prefpanel", hidden: true });
+  const ta = h("textarea", { placeholder: "Backup text appears here. To restore, paste a backup here and tap Restore.", "aria-label": "Backup text" });
+  const msg = h("p", { class: "meta", role: "status" });
+  const draw = () => {
+    const seg = (key, opts) => h("div", { class: "segrow" }, opts.map(o => h("button", { type: "button", "aria-pressed": me.prefs[key] === o[0] ? "true" : "false", onclick: () => { me.prefs[key] = o[0]; saveMe(); applyPrefs(); draw(); }, text: o[1] })));
+    panel.replaceChildren(
+      h("h4", { text: "Text size" }), seg("fs", [["s", "Small"], ["m", "Normal"], ["l", "Large"], ["xl", "Largest"]]),
+      h("h4", { text: "Theme" }), seg("theme", [["auto", "Match device"], ["light", "Light"], ["dark", "Dark"]]),
+      h("h4", { text: "Reading mode" }), seg("mode", [["study", "Study"], ["plant", "At the plant"]]),
+      h("p", { class: "meta", text: "At the plant: bigger text and buttons for quick look-ups." }),
+      h("h4", { text: "Your data" }),
+      h("p", { class: "meta", text: "Saves, notes and read marks live in this browser only. Create a backup to move them to another device." }),
+      h("div", { class: "segrow" }, h("button", { type: "button", onclick: () => { ta.value = exportMe(); ta.focus(); ta.select(); msg.textContent = "Copy this text and keep it somewhere safe."; }, text: "Create backup" }), h("button", { type: "button", onclick: () => importMe(ta.value, msg), text: "Restore" })),
+      ta, msg);
+  };
+  const setOpen = (on) => { panel.hidden = !on; btn.setAttribute("aria-expanded", on ? "true" : "false"); if (on) draw(); };
+  btn.addEventListener("click", () => setOpen(panel.hidden));
+  document.addEventListener("pointerdown", (e) => { if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { setOpen(false); btn.focus(); } });
+  const ha = document.querySelector(".hero-actions");
+  const row = h("div", { class: "actrow" }, streakChip(), btn, $("refresh"));
+  ha.insertBefore(row, ha.firstChild); ha.append(panel);
+}
+
+/* Today's read: a different topic on each visit */
+function nextFeatSeed() { let n = Math.floor(Date.now() / 864e5); try { n = (parseInt(localStorage.getItem("eh_feat"), 10) || 0) + 1; localStorage.setItem("eh_feat", String(n)); } catch (e) {} return n; }
+let featSeed = nextFeatSeed();
+function pickFeat(arts) {
+  const src = arts.filter(i => i.explain).length ? arts.filter(i => i.explain) : arts;
+  if (!src.length) return null;
+  const topics = [...new Set(src.map(i => i.topic || i.cat || ""))].sort();
+  const inTopic = src.filter(i => (i.topic || i.cat || "") === topics[featSeed % topics.length]).sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  return inTopic[Math.floor(featSeed / topics.length) % inTopic.length];
+}
+/* ---------- Videos: endless feed ---------- */
+const VIDEO_MORE = [
+  { topic: "mbr", query: "MBR membrane fouling cleaning explained" },
+  { topic: "mbr", query: "hollow fibre vs flat sheet MBR membrane" },
+  { topic: "bio", query: "wastewater treatment process step by step preliminary primary secondary" },
+  { topic: "bio", query: "SBR sequencing batch reactor wastewater explained" },
+  { topic: "bio", query: "sludge bulking filamentous SVI activated sludge problems" },
+  { topic: "bio", query: "biological phosphorus removal EBPR explained" },
+  { topic: "bio", query: "aeration blowers diffusers oxygen transfer wastewater" },
+  { topic: "sludge", query: "sludge dewatering filter press belt press centrifuge" },
+  { topic: "sludge", query: "anaerobic digestion sewage sludge biogas explained" },
+  { topic: "sludge", query: "polymer dosing sludge thickening wastewater" },
+  { topic: "ops", query: "wastewater treatment plant operator daily routine" },
+  { topic: "ops", query: "SCADA wastewater treatment plant control room" },
+  { topic: "ops", query: "wastewater lab tests MLSS COD BOD ammonia explained" },
+  { topic: "ops", query: "troubleshooting wastewater treatment plant foaming" },
+  { topic: "reuse", query: "treated sewage effluent reuse tertiary treatment UV" },
+  { topic: "reuse", query: "water reuse reverse osmosis wastewater explained" },
+  { topic: "region", query: "Qatar sewage treatment plant Ashghal" },
+  { topic: "region", query: "India sewage treatment plant STP tour" },
+  { topic: "region", query: "Okhla sewage treatment plant Delhi" },
+  { topic: "region", query: "Namami Gange sewage treatment plants" },
+  { topic: "bio", query: "anammox wastewater nitrogen removal explained" },
+  { topic: "ops", query: "wastewater treatment plant tour inside" }
+];
+let vidCursor = 0, vidLoading = false, vidDone = false, vidObs = null;
+function ytThumb(u) { const m = /[?&]v=([\w-]{11})/.exec(u || "") || /youtu\.be\/([\w-]{11})/.exec(u || ""); return m ? "https://i.ytimg.com/vi/" + m[1] + "/mqdefault.jpg" : ""; }
+function thumb(item) {
+  const src = item.kind === "video" ? ytThumb(item.url) : "";
+  return src ? h("img", { class: "vthumb", src, alt: "", loading: "lazy", referrerpolicy: "no-referrer", onerror: e => e.target.remove() }) : null;
+}
+async function loadMoreVideos() {
+  if (vidLoading || vidDone || !mcp) return 0;
+  const batch = VIDEO_MORE.slice(vidCursor, vidCursor + 2);
+  if (!batch.length) { vidDone = true; return 0; }
+  vidLoading = true; vidCursor += batch.length;
+  let added = 0;
+  try {
+    const res = await pool(batch.map(v => () => loadVideos(v)), 2);
+    const have = new Set(items.map(i => i.id));
+    for (const r of res) if (r.ok) for (const n of r.v) { if (have.has(n.id)) continue; have.add(n.id); n.added = Date.now(); items.push(n); added++; }
+    if (added) save();
+  } catch (e) { /* try again on the next scroll */ }
+  vidLoading = false;
+  if (vidCursor >= VIDEO_MORE.length) vidDone = true;
+  return added;
+}
+function videoFeed(getList, rail, mk) {
+  if (vidObs) vidObs.disconnect();
+  const STEP = rail ? 5 : 9;
+  let shown = 0, working = false;
+  const box = h("div", { class: rail ? "rail" : "grid" });
+  const stat = h("p", { class: "meta vstat" });
+  const sentinel = h("div", { style: rail ? "flex:0 0 1px;height:1px" : "height:1px" });
+  const put = (nodes) => { nodes.forEach(n => box.insertBefore(n, rail ? stat : null)); };
+  async function more() {
+    if (working) return; working = true;
+    for (let guard = 0; guard < 6; guard++) {
+      const all = getList();
+      if (shown < all.length) {
+        const part = all.slice(shown, shown + STEP); shown += part.length; put(part.map(v => mk(v)));
+      } else if (mcp && !vidDone && !query) {
+        stat.textContent = "Finding more videos…";
+        const n = await loadMoreVideos();
+        if (!n && !vidDone) continue;
+        if (!n && vidDone && shown >= getList().length) { stat.textContent = "That's all for now. Tap Refresh to look for new ones."; break; }
+        continue;
+      } else { stat.textContent = shown ? "That's all for now. Tap Refresh to look for new ones." : ""; break; }
+      stat.textContent = "";
+      if (rail) break;
+      const r = sentinel.getBoundingClientRect(); const vw = window.innerWidth, vh = window.innerHeight;
+      if (r.top > vh + 400 || r.left > vw + 400) break;
+    }
+    working = false;
+  }
+  vidObs = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) more(); }, { root: rail ? box : null, rootMargin: rail ? "0px 250px" : "600px 600px" });
+  const wrap = h("div", {}, box, rail ? null : stat, rail ? null : sentinel);
+  if (rail) box.append(stat, sentinel);
+  setTimeout(() => { vidObs.observe(sentinel); more(); }, 0);
+  return wrap;
+}
 function section(title, sub, content) { return h("section", { class: "sec" }, h("h2", {}, title, sub ? h("small", { text: sub }) : null), content); }
 function emptyBox(title, text) {
   return h("div", { class: "empty" }, h("h2", { text: title }), h("p", { text: text }));
 }
-function render() { renderMain(); const wp = webPanel(); if (wp) $("main").append(wp); }
+function render() { renderMain(); const wp = webPanel(); if (wp) $("main").append(wp); if (cat === "all" && !query) $("main").append(aboutCard()); }
 function renderMain() {
   renderChips(); cardNodes.clear();
   const main = $("main"); main.replaceChildren();
@@ -694,8 +1205,17 @@ function renderMain() {
     if (!pl.length && !nw.length) { main.innerHTML = ""; main.append(emptyBox("Nothing matches", "Try a shorter search, or search any plant name to check reliable sources online.")); }
     return;
   }
-  const pool = (cat === "saved" || (cat === "all" && query)) ? items.concat(libItems) : items;
+  if (cat === "scen") {
+    const tried = SCENARIOS.filter(x => me.scen[x.id]).length;
+    main.append(section("What would you do?", tried + " of " + SCENARIOS.length + " tried", h("div", { style: "display:grid;gap:16px" }, SCENARIOS.map(scenCard))));
+    return;
+  }
+  if (cat === "all" && !query) { const cc = continueCard(); if (cc) main.append(cc); main.append(symTiles()); const rv = reviewCard(); if (rv) main.append(rv); if (!items.length) main.append(scenHome()); }
+  const pool = (cat === "saved" || cat === "notes" || (cat === "all" && query)) ? items.concat(libItems) : items;
   let list = pool.filter(matches);
+  if (cat === "notes") { renderNotesTab(main, list.filter(noteOf)); return; }
+  if (cat !== "saved") list = list.filter(visibleItem);
+  if (items.length && cat !== "saved") main.append(triageBar(list));
   if (cat === "saved") list = list.filter(i => i.saved);
   else if (cat === "video") list = list.filter(i => i.kind === "video");
   else if (cat !== "all") list = list.filter(i => i.cat === cat || i.topic === cat || (cat === "papers" && i.kind === "paper"));
@@ -709,11 +1229,14 @@ function renderMain() {
 
   if (cat === "all" && !query) {
     const arts = list.filter(i => i.kind !== "video"), vids = list.filter(i => i.kind === "video");
-    const feat = arts.find(i => i.explain) || arts[0];
-    if (feat) main.append(section("Today's read", "", mk(feat, true)));
-    if (vids.length) main.append(section("Watch", "learn it visually", h("div", { class: "rail" }, vids.slice(0, 10).map(v => mk(v)))));
+    const feat = pickFeat(arts);
+    if (feat) main.append(section("Today's read", feat.topic && feat.topic !== "region" ? feat.topic : "", h("div", {}, mk(feat, true), h("button", { class: "pill btnpill", type: "button", style: "margin-top:8px", onclick: () => { featSeed++; render(); }, text: "Show another topic" }))));
+    main.append(scenHome());
+    if (vids.length) main.append(section("Watch", "learn it visually · swipe for more", videoFeed(() => items.filter(i => i.kind === "video" && visibleItem(i)), true, mk)));
     const rest = arts.filter(i => i !== feat);
     if (rest.length) main.append(section("Latest", rest.length + " items", h("div", { class: "grid" }, rest.map(i => mk(i)))));
+  } else if (cat === "video") {
+    main.append(section("Videos", "keep scrolling, more load as you go", videoFeed(() => items.filter(i => i.kind === "video" && matches(i) && visibleItem(i)), false, mk)));
   } else {
     main.append(section((CAT[cat] || {}).label || "Results", list.length + " item" + (list.length > 1 ? "s" : ""), h("div", { class: "grid" }, list.map(i => mk(i)))));
   }
@@ -721,11 +1244,12 @@ function renderMain() {
 
 /* ---------- UI: sheet (Go deeper) ---------- */
 function openSheet(item, deepen) {
+  me.last = { id: item.id, t: Date.now() }; markRead(item, true); noteFocus = false;
   sheetItem = item; $("sheet").hidden = false; document.body.classList.add("lock"); renderSheet();
   if (deepen) ensureDeep(item).then(() => ensureDive(item)); else ensureExplain(item);
   const b = $("panel").querySelector(".close"); if (b) b.focus();
 }
-function closeSheet() { sheetItem = null; $("sheet").hidden = true; document.body.classList.remove("lock"); }
+function closeSheet() { const prev = sheetItem; noteFocus = false; sheetItem = null; if (prev) setTimeout(() => { if (cat === "all" && !query) render(); else touch(prev); }, 0); $("sheet").hidden = true; document.body.classList.remove("lock"); }
 function mdLite(text, minPara, cls) {
   const box = h("div", { class: cls || "reader" });
   const clean = String(text || "").replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\*\*|__|`/g, "");
@@ -907,6 +1431,7 @@ async function webSearch(q, force) {
     });
     W.state = "done";
     if (W.items.length && sample) { W._briefing = true; render(); try { await makeBrief(q, W); } catch (e) { W.briefErr = errText(e); } W._briefing = false; }
+    classifySearch(q, W).catch(() => {});
   } catch (e) { W.state = "error"; W.err = errText(e); }
   save(); render();
 }
@@ -953,6 +1478,7 @@ function renderSheet() {
   const tp = topicOf(it), c = COL(tp)[0], p = $("panel"); p.replaceChildren();
   const pad = h("div", { class: "pad", style: `--c:${c}` });
   pad.append(h("div", {}, h("div", { class: "meta", text: [it.source, it.date ? rel(it.date) : ""].filter(Boolean).join(" · ") }), h("h2", { class: "t", text: it.title })));
+  pad.append(noteBox(it));
   const waiting = (txt) => h("div", { class: "psec" }, h("h4", { text: txt }), h("div", { class: "skel", style: "width:92%" }), h("div", { class: "skel", style: "width:80%" }), h("div", { class: "skel", style: "width:86%" }));
   if (it.explain) pad.append(h("div", { class: "psec" }, h("h4", { text: "In short" }), h("p", { text: it.explain }), it.take ? h("p", { class: "take", text: it.take }) : null, it.limited ? h("span", { class: "limited", text: "Based on limited information, open the original to confirm." }) : null));
   else if (it._busy) pad.append(waiting("In short"));
@@ -1015,6 +1541,7 @@ function renderSheet() {
     h("button", { class: "btn star", type: "button", "aria-pressed": it.saved ? "true" : "false", onclick: () => { it.saved = !it.saved; save(); touch(it); }, text: it.saved ? "★ Saved" : "☆ Save" })));
   p.append(h("button", { class: "close", type: "button", "aria-label": "Close", onclick: closeSheet, text: "×" }), h("div", { class: "art", style: `--c:${c}` }, art(tp, it.id, it.kind), h("span", { class: "tag", text: label(it) })), pad);
   if (askFocus) { const i = p.querySelector(".askin"); if (i) i.focus(); }
+  if (noteFocus) { const t = p.querySelector(".notearea"); if (t) { t.focus(); try { t.setSelectionRange(t.value.length, t.value.length); } catch (e) { /* ignore */ } } }
   const last = p.querySelector(".chat .msg:last-child");
   if (last && it._seenChat !== (it._chat || []).length + (it._chatBusy ? 1 : 0)) { it._seenChat = (it._chat || []).length + (it._chatBusy ? 1 : 0); if (last.scrollIntoView) last.scrollIntoView({ block: "nearest" }); }
 }
@@ -1031,7 +1558,7 @@ $("q").addEventListener("keydown", (e) => { if (e.key === "Enter" && query.lengt
 $("sheet").addEventListener("click", (e) => { if (e.target.id === "sheet") closeSheet(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && sheetItem) closeSheet(); });
 $("notice").hidden = LIVE;
-load(); buildLib(); loadWeb(); render();
+loadMe(); load(); buildLib(); loadWeb(); buildPrefs(); render();
 (async () => {
   try { if (typeof claude !== "undefined" && claude.use) { mcp = await claude.use("mcp"); sample = await claude.use("sample"); } } catch (e) { /* run without live features */ }
   if (!mcp) setStatus(LIVE ? "Showing saved items. Open inside Claude with Firecrawl on to refresh." : "", LIVE ? "warn" : "");
