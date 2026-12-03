@@ -265,6 +265,33 @@ html[data-mode="plant"] .symtile span { font-size: 15.5px; }
 .btn[disabled] { opacity: .6; cursor: progress; }
 @media (max-width: 520px) { h1 { font-size: 38px; } .hero-actions { justify-items: stretch; width: 100%; } .primary { justify-content: center; } .status { text-align: left; } }
 @media (prefers-reduced-motion: reduce) { .spin, .skel { animation: none; } }
+/* refine: sentence-case labels, calm colour, one strong hero */
+.eyebrow, .panelcard .kick, .psec h4, .prefpanel h4, .tile span.t { font-family: var(--font-body); text-transform: none; letter-spacing: 0; }
+.eyebrow { font-size: 14.5px; font-weight: 600; color: var(--muted); }
+.hero .eyebrow { display: none; }
+.panelcard .kick, .psec h4, .prefpanel h4 { font-size: 14.5px; font-weight: 600; }
+.facts dt { text-transform: none; letter-spacing: 0; font-size: 13.5px; }
+.tag { font: 600 12.5px var(--font-body); letter-spacing: 0; text-transform: none; padding: 5px 11px; }
+.badge-new { font: 700 12px var(--font-body); letter-spacing: 0; }
+.meta { font: 400 13.5px var(--font-body); }
+.sec h2 small { font: 400 14px var(--font-body); }
+.limited { font: 400 13px var(--font-body); }
+.take { display: block; }
+.take::before { content: none; }
+.chip i { display: none; }
+.chip { padding-left: 16px; padding-right: 16px; }
+.symtile { border-left: 1px solid var(--line); box-shadow: var(--shadow); }
+.symtile:hover { background: var(--soft); border-color: var(--line); }
+.tile::before { left: 18px; right: auto; top: 0; bottom: auto; width: 30px; height: 4px; border-radius: 0 0 4px 4px; }
+.tile { padding-left: 18px; }
+.feature h3 { font-size: 30px; line-height: 1.1; }
+.feature .take { font-size: 17px; line-height: 1.4; }
+.feature .expl { font-size: 17px; line-height: 1.55; }
+@media (min-width: 820px) { .feature .art { min-height: 330px; } .feature .body { padding: 32px 36px; gap: 14px; } .feature h3 { font-size: 36px; } }
+.card h3 { text-wrap: balance; }
+.status:empty { display: none; }
+@media (min-width: 821px) { .tools { position: static; background: none; padding-bottom: 4px; } }
+@media (max-width: 520px) { h1 { font-size: 30px; gap: 8px; } h1 svg { width: 26px; height: 26px; } .prefbtn { min-height: 40px; min-width: 40px; padding: 0 10px; } .byline { white-space: nowrap; } .hero { gap: 10px; flex-wrap: nowrap; align-items: flex-start; } .hero > div:first-child { min-width: 0; flex: 1; } .hero-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; width: auto; flex: none; } .primary { min-height: 40px; padding: 0 16px; } .symgrid { gap: 8px; } }
 </style>
 </head>
 <body>
@@ -299,22 +326,22 @@ html[data-mode="plant"] .symtile span { font-size: 15.5px; }
 const FC = "Firecrawl";
 const CATS = [
   { id: "all", label: "All" },
-  { id: "library", label: "Library", c: ["#52636e", "#34434d"] },
-  { id: "gcc", label: "Plants · GCC & India", c: ["#d08a1e", "#8a5a0f"], q: '("sewage treatment plant" OR "wastewater treatment plant" OR STP) (Qatar OR Ashghal OR Kuwait OR Dubai OR "Abu Dhabi" OR Saudi OR NWC OR Oman OR "Haya Water" OR Bahrain OR India OR Delhi OR Mumbai OR Bengaluru OR Hyderabad OR Chennai OR "Namami Gange")' },
-  { id: "mbr", label: "MBR & Membranes", c: ["#0e8a96", "#0a5f73"], q: '("membrane bioreactor" OR MBR OR "membrane fouling") wastewater' },
-  { id: "bio", label: "Nutrients & Biology", c: ["#3c9a4a", "#27693a"], q: '("nutrient removal" OR "activated sludge" OR anammox OR "biological treatment") wastewater' },
-  { id: "sludge", label: "Sludge & Biosolids", c: ["#b8772a", "#7a4a1c"], q: '(sludge OR biosolids OR "sludge dewatering") wastewater treatment' },
-  { id: "ops", label: "Plant Operations", c: ["#4a58c9", "#2f3a8f"], q: '("wastewater treatment plant" OR "sewage treatment plant") (operations OR SCADA OR automation OR "energy efficiency")' },
-  { id: "reuse", label: "Reuse & Circular", c: ["#2a7de0", "#1b4f9c"], q: '("water reuse" OR "reclaimed water" OR "treated sewage effluent" OR "resource recovery") wastewater' },
-  { id: "region", label: "Qatar · GCC · India", c: ["#e0542c", "#a23417"], q: '(Qatar OR Ashghal OR GCC OR Saudi OR Dubai OR India) (sewage OR wastewater) treatment plant' },
-  { id: "papers", label: "Research", c: ["#8453d0", "#56308f"] },
-  { id: "video", label: "Videos", c: ["#dc2650", "#9a1236"] },
-  { id: "scen", label: "Scenarios", c: ["#c2477f", "#8a2c58"] },
-  { id: "notes", label: "Notes", c: ["#7b5cc4", "#4d3a8c"] },
-  { id: "saved", label: "Saved", c: ["#a8701a", "#7a500f"] }
+  { id: "library", label: "Library", c: ["#5d6b73", "#3e4a51"] },
+  { id: "gcc", label: "Plants · GCC & India", c: ["#b98a3e", "#7d5a22"], q: '("sewage treatment plant" OR "wastewater treatment plant" OR STP) (Qatar OR Ashghal OR Kuwait OR Dubai OR "Abu Dhabi" OR Saudi OR NWC OR Oman OR "Haya Water" OR Bahrain OR India OR Delhi OR Mumbai OR Bengaluru OR Hyderabad OR Chennai OR "Namami Gange")' },
+  { id: "mbr", label: "MBR & Membranes", c: ["#2f8590", "#1f5b68"], q: '("membrane bioreactor" OR MBR OR "membrane fouling") wastewater' },
+  { id: "bio", label: "Nutrients & Biology", c: ["#5a9560", "#3b6a42"], q: '("nutrient removal" OR "activated sludge" OR anammox OR "biological treatment") wastewater' },
+  { id: "sludge", label: "Sludge & Biosolids", c: ["#a77a4d", "#6f4e2e"], q: '(sludge OR biosolids OR "sludge dewatering") wastewater treatment' },
+  { id: "ops", label: "Plant Operations", c: ["#5f6bb0", "#3e477e"], q: '("wastewater treatment plant" OR "sewage treatment plant") (operations OR SCADA OR automation OR "energy efficiency")' },
+  { id: "reuse", label: "Reuse & Circular", c: ["#4a86b8", "#305d85"], q: '("water reuse" OR "reclaimed water" OR "treated sewage effluent" OR "resource recovery") wastewater' },
+  { id: "region", label: "Qatar · GCC · India", c: ["#c0694a", "#85422b"], q: '(Qatar OR Ashghal OR GCC OR Saudi OR Dubai OR India) (sewage OR wastewater) treatment plant' },
+  { id: "papers", label: "Research", c: ["#8a6bb5", "#5c4580"] },
+  { id: "video", label: "Videos", c: ["#c2506b", "#86334a"] },
+  { id: "scen", label: "Scenarios", c: ["#b86490", "#7f4163"] },
+  { id: "notes", label: "Notes", c: ["#7d70b3", "#52477f"] },
+  { id: "saved", label: "Saved", c: ["#a7803a", "#745a24"] }
 ];
 const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
-const COL = (id) => (CAT[id] && CAT[id].c) || ["#52636e", "#34434d"];
+const COL = (id) => (CAT[id] && CAT[id].c) || ["#5d6b73", "#3e4a51"];
 const gn = (q) => "https://news.google.com/rss/search?q=" + encodeURIComponent(q + " when:45d") + "&hl=en&gl=US&ceid=US:en";
 const FEEDS = [
   ...CATS.filter(c => c.q).map(c => ({ id: c.id, url: gn(c.q), cat: c.id, source: "News", filter: true, limit: 10 })),
@@ -1230,7 +1257,7 @@ function renderMain() {
   if (cat === "all" && !query) {
     const arts = list.filter(i => i.kind !== "video"), vids = list.filter(i => i.kind === "video");
     const feat = pickFeat(arts);
-    if (feat) main.append(section("Today's read", feat.topic && feat.topic !== "region" ? feat.topic : "", h("div", {}, mk(feat, true), h("button", { class: "pill btnpill", type: "button", style: "margin-top:8px", onclick: () => { featSeed++; render(); }, text: "Show another topic" }))));
+    if (feat) main.append(section("Today's read", feat.topic && feat.topic !== "region" ? (CAT[feat.topic] ? CAT[feat.topic].label : feat.topic) : "", h("div", {}, mk(feat, true), h("button", { class: "pill btnpill", type: "button", style: "margin-top:8px", onclick: () => { featSeed++; render(); }, text: "Show another topic" }))));
     main.append(scenHome());
     if (vids.length) main.append(section("Watch", "learn it visually · swipe for more", videoFeed(() => items.filter(i => i.kind === "video" && visibleItem(i)), true, mk)));
     const rest = arts.filter(i => i !== feat);
